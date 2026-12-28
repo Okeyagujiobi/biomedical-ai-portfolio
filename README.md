@@ -1,86 +1,109 @@
-Okey Agujiobi — Biomedical AI Research Portfolio
-Welcome to my research portfolio. I am a Biomedical AI researcher with a Distinction MSc in Data Science & Artificial Intelligence, specialising in medical imaging, deep learning, interpretability, and clinically viable AI systems.
-My work bridges technical innovation with real clinical workflows, supported by experience in UK hospital settings and professional accreditation through the British Computer Society (BCS).
-🔬 Research Interests
-•	Medical Imaging (Mammography, CT, MRI)
-•	Deep Learning for Diagnostic Support
-•	Vision Transformers & Multimodal Models
-•	Explainable AI & Model Transparency
-•	Uncertainty Quantification in Clinical AI
-•	Causal Inference in Medical Decision-Making
-•	AI Integration into Clinical Workflows
-📁 Repository Overview
-This repository contains selected projects demonstrating my skills in biomedical AI, machine learning, and imaging research.
-Folder	Description	Technologies
-breast-cancer-early-detection-ml	Full machine-learning pipeline for early-stage malignancy detection using mammography images. Includes preprocessing, classical ML & CNNs, Grad-CAM explainability, and uncertainty analysis.	Python, PyTorch, Scikit-Learn, OpenCV
-medical-imaging-experiments	Exploratory work on mammogram/CT preprocessing, segmentation trials, augmentation, and imaging feature extraction.	Python, NumPy, PyTorch
-ai-supported-skill-acquisition	Code for my ASUP–JOSEM conference paper on AI-assisted skill acquisition (publication forthcoming, 2025).	Python, ML models, statistical tools
-vision-transformer-experiments 	Experiments with ViT, Swin Transformers, and multimodal fusion for medical imaging tasks.	PyTorch, timm
-		
-🧠 Featured Project: Early Detection of Breast Cancer Using Machine Learning
-This MSc project implements a full model development pipeline tailored to clinical constraints:
-✔ Data Pipeline
-•	DICOM/MINI-DDSM processing
-•	ROI extraction
-•	Normalisation and augmentation
-•	Feature engineering
-✔ Models Implemented
-•	CNN
-•	SVM
-•	Random Forest
-•	XGBoost
-•	Custom ensemble models
-✔ Interpretability & Evaluation
-•	Grad-CAM heatmaps
-•	Feature importance analysis
-•	Uncertainty quantification
-•	Class imbalance correction strategies
-✔ Outcome
-Delivered high-performing, interpretable models aligned with radiological reasoning for early detection.
-📊 AI-Supported Skill Acquisition — Conference Paper
-Work includes:
-•	Experimental design
-•	Machine learning models for performance prediction
-•	Statistical evaluation
-•	Data visualisation
-📄 Presented at ASUP–JOSEM National Conference (2025)
-📑 Publication expected December 2025 (Lead author)
-🛠️ Core Technical Skills
-Programming & Tools
-•	Python
-•	Jupyter, VS Code
-•	Git/GitHub
-ML/DL Libraries
-•	PyTorch
-•	TensorFlow (optional)
-•	Scikit-Learn
-•	OpenCV
-•	timm (Vision Transformers)
-Specialised Areas
-•	Vision Transformers (ViT, Swin, UNETR)
-•	Multimodal fusion models
-•	Explainable AI (Grad-CAM, Integrated Gradients)
-•	Diffusion models for image synthesis
-•	Bayesian uncertainty estimation
+# Biomedical AI Research Portfolio
 
+### Okey Vitus Agujiobi, MSc, BEng, MBCS, MNSE
 
+**Machine Learning & Reinforcement Learning Research Engineer [Contract] | Electrical & Electronic Engineer | Biomedical AI & Medical Imaging**
 
+## 👨‍💻 Research Overview
 
-🏥 Clinical Context Awareness
-Hands-on experience in NHS clinical environments provided:
-•	Understanding of radiology workflows
-•	Diagnostic uncertainty and safety considerations
-•	Patient-centred perspectives
-•	Documentation and data governance practices
-This informs the development of interpretable, safe, and clinically deployable AI systems.
-🧭 Future Projects to Be Added
-•	Vision Transformers for CT/MRI
-•	Multimodal fusion: imaging + clinical data
-•	Causal reasoning for diagnostic pathways
-•	Synthetic imaging with diffusion models
-•	Longitudinal modelling for lesion progression
-📬 Contact
-Email: okey.agujiobi@yahoo.com
-Location: United Kingdom
-📄 License
-Released under the MIT License.
+This portfolio documents my academic research, technical projects and continuing investigations into biomedical artificial intelligence, medical image analysis and machine learning model reliability.
+
+I hold an MSc in Data Science and Artificial Intelligence (Distinction) from Edge Hill University, UK, and a BEng in Electrical and Electronic Engineering (Second Class Upper).
+
+Currently contracted with Mercor as a Machine Learning and Reinforcement Learning Research Engineer, following an earlier engagement as a Senior Writer, I contribute to machine learning experimentation, technical reasoning benchmarks, large language model (LLM) evaluation and model reliability assessment.
+
+Informed by my engineering background, over a decade of multidisciplinary engineering project leadership experience and practical exposure to UK healthcare environments, my research interests focus on developing reliable, interpretable and reproducible AI systems for healthcare and medical imaging applications.
+
+## 🎓 Featured Academic Research
+
+### Early Detection of Breast Cancer Using Machine Learning
+
+**MSc Dissertation — Edge Hill University, United Kingdom**
+
+This research investigated classical machine learning, deep learning and ensemble modelling for breast cancer detection using mammographic images from the MIAS, INbreast and Mini-DDSM datasets.
+
+- **Modelling Pipeline:** Medical image preprocessing, feature extraction, convolutional neural networks (CNNs), VGG16 transfer learning, classical machine learning algorithms (Random Forest, XGBoost, Support Vector Machine and Logistic Regression) and stacked ensemble models.
+
+- **Evaluation Metrics:** Comparative assessment of predictive performance using Accuracy, Precision, Recall, F1-score and ROC-AUC.
+
+- **Continuing Research Directions:** Extending beyond classification accuracy to investigate patient-level and group-aware cross-validation, data leakage prevention, probability calibration, model generalisation, uncertainty estimation and explainable AI (XAI) for reliable clinical decision support.
+
+This research forms the foundation of my continuing interest in biomedical AI, medical image analysis and machine learning model reliability.
+
+## 📁 Research Project Roadmap
+
+| Project | Research Focus | Status |
+|---|---|---|
+| Early Detection of Breast Cancer Using Machine Learning | Mammographic image classification and ensemble modelling | MSc research completed; documentation in preparation |
+| Model Reliability & Probability Calibration | Calibration curves, Brier score and predictive confidence | Planned portfolio demonstration |
+| Patient-Level Cross-Validation | Group-aware validation and data leakage prevention | Planned portfolio demonstration |
+| Explainable AI for Medical Imaging | Model transparency and interpretation | Future research |
+| AI-Supported Skill Acquisition | Applied AI and educational performance analysis | Conference research; public documentation pending |
+| Vision Transformers for Medical Imaging | Transformer-based image analysis | Future research |
+| Multimodal Biomedical AI | Integration of imaging and clinical information | Future research |
+
+## 🔬 Research Interests
+
+- Biomedical Artificial Intelligence & Clinical Decision Support Systems
+- Medical Imaging & Computer Vision
+- Vision Transformers & Multimodal Learning
+- Machine Learning, Deep Learning & Reinforcement Learning
+- Model Reliability, Probability Calibration & Uncertainty Quantification
+- Explainable Artificial Intelligence (XAI) & Causal Inference in Healthcare
+- Large Language Model (LLM) Evaluation
+
+## 🛠️ Technical Skills, Tools & Methods
+
+| Area | Tools & Methodologies |
+|---|---|
+| Programming & Data Analysis | Python, NumPy, Pandas |
+| Machine Learning | Scikit-learn, Random Forest, XGBoost, Support Vector Machines, Logistic Regression, Ensemble Modelling |
+| Deep Learning & Computer Vision | TensorFlow/Keras, CNNs, VGG16 Transfer Learning, Medical Image Preprocessing, Feature Extraction |
+| Model Evaluation & Reliability | Group-Aware Cross-Validation, Probability Calibration, Calibration Curves, Brier Score, ROC-AUC |
+| Development & Visualisation | Jupyter Notebook, Google Colab, Matplotlib, Seaborn, GitHub |
+| Engineering & Leadership | Electrical and Electronic Systems, Multidisciplinary Project Management, Technical Coordination |
+
+## 🏥 Healthcare Context & Responsible AI
+
+Practical exposure to UK healthcare environments has shaped my interest in developing AI systems that account for:
+
+- Patient safety and diagnostic uncertainty
+- Clinical workflow requirements
+- Model interpretability and reliability
+- Data privacy and governance
+- Research reproducibility
+- Responsible implementation of artificial intelligence
+
+> **Disclaimer:** The research presented in this portfolio is intended for academic and technical investigation. It does not constitute a clinically validated diagnostic system or a substitute for professional medical judgement.
+
+## 🔒 Data Availability & Research Ethics
+
+- This public repository does not distribute restricted medical imaging datasets, identifiable patient information or confidential clinical records.
+- Access to original research datasets remains subject to the applicable dataset licences, institutional requirements and data-sharing conditions.
+- Public research demonstrations will use authorised materials, appropriately licensed datasets or synthetic data where suitable.
+- Confidential commercial research, proprietary materials and client-owned deliverables are excluded from this portfolio.
+
+## 📜 Academic & Professional Credentials
+
+- **MSc Data Science and Artificial Intelligence (Distinction)** — Edge Hill University, United Kingdom
+- **BEng Electrical and Electronic Engineering (Second Class Upper)** — Enugu State University of Science and Technology, Nigeria
+- **COREN-Registered Electrical Engineer**
+- **Professional Member, British Computer Society (MBCS)** — [Professional Membership Pin](https://bcs.digitalmembership.co.uk/resources/img/pin-professional.jpg)
+- **Member, Nigerian Society of Engineers (MNSE)**
+- **Microsoft Certified: Azure AI Fundamentals (AI-900)** — [Verify Credential](https://www.credly.com/badges/26f486cc-95ce-4ec7-ae1f-e027ae5a0a72/linked_in_profile)
+- **BCS Level 5 Accredited Programme: Microsoft AI Fundamentals** — [Verify Digital Badge](https://www.bcs.org/validate-your-digital-badge/?credential=80c234fc-17be-4d55-9eff-1edcc9fd6128)
+
+## 🤝 Research & Professional Collaboration
+
+I welcome collaboration with researchers, engineers, academic institutions and industry teams working in biomedical AI, medical imaging, model reliability and intelligent engineering systems.
+
+I am particularly interested in applied AI research, machine learning engineering, interdisciplinary research collaborations and doctoral (PhD) research opportunities.
+
+## 🔗 Connect With Me
+
+- **Location:** United Kingdom
+- **Availability:** Open to opportunities across the UK, Canada and international remote teams
+- **LinkedIn:** [Professional Profile](https://www.linkedin.com/in/okey-vitus-agujiobi-msc-beng-mbcs-mnse-a02160b2/)
+- **Personal Website:** [Professional & Academic Portfolio](https://okeyagujiobi.github.io/)
+- **GitHub:** [Technical & Research Portfolio](https://github.com/Okeyagujiobi)
+- **Email:** [okey.agujiobi@yahoo.com](mailto:okey.agujiobi@yahoo.com)
