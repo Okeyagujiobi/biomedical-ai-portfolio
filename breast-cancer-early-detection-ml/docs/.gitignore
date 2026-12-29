@@ -1,7 +1,9 @@
 # ============================================================
 # Biomedical AI Research Portfolio
 # Research Data Protection and Repository Management
-# Author: Okey Vitus Agujiobi
+# Author: Okey Vitus Agujiobi, MSc, BEng, MBCS, MNSE
+#
+# Applies to the repository root and nested research projects.
 # ============================================================
 
 # Medical imaging formats
@@ -14,26 +16,32 @@
 *.mhd
 *.nrrd
 
+# Research data directories
+# Exclude research data by default at every directory level
+**/data/*
+
+# Permit research data documentation
+!**/data/README.md
+
+# Permit the synthetic data directory
+!**/data/synthetic/
+
+# Exclude synthetic directory contents by default
+**/data/synthetic/**
+
+# Permit synthetic data documentation
+!**/data/synthetic/README.md
+
+# Permit reviewed synthetic demonstration CSV files
+!**/data/synthetic/*.csv
+
 # Restricted research datasets
-data/raw/
-data/restricted/
-data/private/
-data/processed/
 datasets/
 MIAS/
 INbreast/
 Mini-DDSM/
 CBIS-DDSM/
-
-# Dataset annotation spreadsheets and metadata
-data/**/*.csv
-data/**/*.xlsx
-data/**/*.xls
-data/**/*.tsv
-
-# Permit reviewed synthetic demonstration tables
-!data/synthetic/
-!data/synthetic/**/*.csv
+DDSM/
 
 # Dataset archives and compressed files
 *.zip
@@ -50,9 +58,12 @@ data/**/*.tsv
 patient_records/
 patient_metadata/
 clinical_records/
+clinical_metadata/
 confidential/
 private/
 restricted/
+sensitive_data/
+proprietary/
 
 # Saved machine learning and deep learning models
 *.h5
@@ -75,15 +86,22 @@ weights/
 # Intermediate feature arrays
 *.npy
 *.npz
+*.memmap
 
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints/
 .jupyter/
+.ipython/
 
 # Python cache and compiled files
 __pycache__/
 *.py[cod]
 *$py.class
+
+# Python build artefacts
+build/
+dist/
+*.egg-info/
 
 # Python virtual environments
 .venv/
@@ -96,7 +114,10 @@ ENV/
 .mypy_cache/
 .ruff_cache/
 .coverage
+.coverage.*
 htmlcov/
+.tox/
+.nox/
 .cache/
 cache/
 
@@ -106,6 +127,8 @@ logs/
 lightning_logs/
 wandb/
 tensorboard/
+mlruns/
+*.log
 
 # Credentials and environment variables
 .env
@@ -116,6 +139,8 @@ secrets.json
 secrets/
 *.pem
 *.key
+*.p12
+*.pfx
 
 # IDE configuration files
 .vscode/
@@ -131,6 +156,9 @@ $RECYCLE.BIN/
 .AppleDouble
 .LSOverride
 ._*
+.Spotlight-V100/
+.Trashes/
+.fseventsd/
 
 # Linux and editor temporary files
 *~
