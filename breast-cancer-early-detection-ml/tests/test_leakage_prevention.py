@@ -68,11 +68,8 @@ class RecordingScaler(StandardScaler):
     ):
 
         fitted = super().fit(
-
             X,
-
             y,
-
             sample_weight=sample_weight
         )
 
@@ -102,22 +99,16 @@ class LeakagePreventionTests(unittest.TestCase):
         """
 
         cls.frame = generate_synthetic_data(
-
             n_groups=60,
-
             samples_per_group=3,
-
             n_features=6,
-
             positive_fraction=0.35,
-
             random_state=42
         )
 
         cls.X, cls.y, cls.groups = prepare_model_inputs(
             cls.frame
         )
-
 
     # ========================================================
     # TEST 1: SYNTHETIC DATA REPRODUCIBILITY
@@ -130,25 +121,17 @@ class LeakagePreventionTests(unittest.TestCase):
         """
 
         repeated = generate_synthetic_data(
-
             n_groups=60,
-
             samples_per_group=3,
-
             n_features=6,
-
             positive_fraction=0.35,
-
             random_state=42
         )
 
         pd.testing.assert_frame_equal(
-
             self.frame,
-
             repeated
         )
-
 
     # ========================================================
     # TEST 2: IDENTIFIER EXCLUSION
@@ -164,23 +147,17 @@ class LeakagePreventionTests(unittest.TestCase):
         """
 
         names = [
-
             f"feature_{i:02d}"
-
             for i in range(1, 7)
         ]
 
         self.assertEqual(
-
             self.X.shape,
-
             (180, 6)
         )
 
         np.testing.assert_array_equal(
-
             self.X,
-
             self.frame[names].to_numpy()
         )
 
@@ -189,12 +166,10 @@ class LeakagePreventionTests(unittest.TestCase):
         )
 
         self.assertTrue(
-
             self.frame.groupby(
                 "group_id"
             ).target.nunique().eq(1).all()
         )
-
 
     # ========================================================
     # TEST 3: OUTER GROUP SEPARATION
@@ -208,24 +183,17 @@ class LeakagePreventionTests(unittest.TestCase):
         """
 
         model = make_pipeline(
-
             StandardScaler(),
-
             LogisticRegression(
                 max_iter=500
             )
         )
 
         result = evaluate_grouped_cv(
-
             model,
-
             self.X,
-
             self.y,
-
             self.groups,
-
             n_splits=3
         )
 
@@ -236,9 +204,7 @@ class LeakagePreventionTests(unittest.TestCase):
             ]
 
             self.assertEqual(
-
                 len(np.unique(group_folds)),
-
                 1
             )
 
@@ -247,12 +213,9 @@ class LeakagePreventionTests(unittest.TestCase):
         )
 
         self.assertEqual(
-
             result["confusion_matrix"].sum(),
-
             len(self.y)
         )
-
 
     # ========================================================
     # TEST 4: TRAINING-ONLY FEATURE STANDARDISATION
@@ -270,44 +233,31 @@ class LeakagePreventionTests(unittest.TestCase):
         RecordingScaler.fitted_means.clear()
 
         estimator = make_pipeline(
-
             RecordingScaler(),
-
             LogisticRegression(
                 max_iter=500
             )
         )
 
         result = evaluate_grouped_cv(
-
             estimator,
-
             self.X,
-
             self.y,
-
             self.groups,
-
             n_splits=3
         )
 
         self.assertEqual(
-
             len(RecordingScaler.fitted_means),
-
             3
         )
 
         for fold, actual_mean in enumerate(
-
             RecordingScaler.fitted_means,
-
             start=1
-
         ):
 
             train = (
-
                 result["fold_ids"] != fold
             )
 
@@ -316,12 +266,9 @@ class LeakagePreventionTests(unittest.TestCase):
             ].mean(axis=0)
 
             np.testing.assert_allclose(
-
                 actual_mean,
-
                 expected_mean
             )
-
 
     # ========================================================
     # TEST 5: MISSING GROUP IDENTIFIER REJECTION
@@ -336,12 +283,9 @@ class LeakagePreventionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
 
             GroupAwareStackingClassifier().fit(
-
                 self.X,
-
                 self.y
             )
-
 
     # ========================================================
     # TEST 6: INVALID GROUP METADATA REJECTION
@@ -362,18 +306,12 @@ class LeakagePreventionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
 
             evaluate_grouped_cv(
-
                 LogisticRegression(),
-
                 self.X,
-
                 self.y,
-
                 invalid_groups,
-
                 n_splits=3
             )
-
 
     # ========================================================
     # LIGHTWEIGHT ENSEMBLE CONFIGURATION FOR TESTING
@@ -387,6 +325,9 @@ class LeakagePreventionTests(unittest.TestCase):
         Random Forest and SVM are used to verify the
         stacking mechanism without requiring XGBoost
         or computationally intensive training.
+
+        The SVM supplies decision-function scores without
+        relying on the deprecated probability parameter.
         """
 
         return GroupAwareStackingClassifier(
@@ -395,34 +336,24 @@ class LeakagePreventionTests(unittest.TestCase):
 
                 (
                     "rf",
-
                     RandomForestClassifier(
-
                         n_estimators=8,
-
                         random_state=42
                     )
                 ),
 
                 (
                     "svm",
-
                     make_pipeline(
-
                         StandardScaler(),
-
-                        SVC(
-                            probability=False
-                        )
+                        SVC()
                     )
                 )
             ),
 
             n_splits=3,
-
             random_state=42
         )
-
 
     # ========================================================
     # TEST 7: INNER STACKING GROUP SEPARATION
@@ -436,11 +367,8 @@ class LeakagePreventionTests(unittest.TestCase):
         """
 
         model = self.make_ensemble().fit(
-
             self.X,
-
             self.y,
-
             groups=self.groups
         )
 
@@ -455,12 +383,9 @@ class LeakagePreventionTests(unittest.TestCase):
             ]
 
             self.assertEqual(
-
                 len(np.unique(group_folds)),
-
                 1
             )
-
 
     # ========================================================
     # TEST 8: NESTED ENSEMBLE PROBABILITY INTEGRITY
@@ -480,58 +405,42 @@ class LeakagePreventionTests(unittest.TestCase):
         """
 
         result = evaluate_grouped_cv(
-
             self.make_ensemble(),
-
             self.X,
-
             self.y,
-
             self.groups,
-
             n_splits=3
         )
 
         probabilities = result["probabilities"]
 
         self.assertEqual(
-
             probabilities.shape,
-
             (len(self.y), 2)
         )
 
         self.assertTrue(
-
             np.isfinite(probabilities).all()
         )
 
         self.assertTrue(
-
             np.all(
-
                 (probabilities >= 0)
-
                 & (probabilities <= 1)
             )
         )
 
         np.testing.assert_allclose(
-
             probabilities.sum(axis=1),
-
             1.0
         )
 
         self.assertEqual(
-
             result["confusion_matrix"].sum(),
-
             len(self.y)
         )
 
         self.assertTrue(
-
             np.all(result["fold_ids"] > 0)
         )
 
