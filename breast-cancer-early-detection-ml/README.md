@@ -7,24 +7,30 @@
 Edge Hill University, United Kingdom  
 MSc Data Science and Artificial Intelligence (Distinction)
 
+[![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
+[![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+[![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)](https://jupyter.org/)
+![Research](https://img.shields.io/badge/Research-Biomedical_AI-176B55)
+
 ---
 
 ## Research Overview
 
-This project investigates the application of classical machine learning, deep learning, transfer learning and ensemble modelling to mammographic image classification within the broader context of early breast cancer detection.
+This project presents my MSc research into the application of classical machine learning, deep learning, transfer learning and ensemble modelling to mammographic image classification within the broader context of early breast cancer detection.
 
-The original research progressed from independent MIAS and INbreast pilot studies to VGG16-based feature extraction, hyperparameter optimisation and stacked ensemble development.
+The investigation progressed from comparative pilot studies using the MIAS and INbreast datasets to VGG16-based feature extraction, hyperparameter optimisation and stacked ensemble development.
 
-This portfolio documents the historical implementation, experimental findings and methodological limitations, providing a foundation for continuing research into reliable, interpretable and reproducible biomedical AI.
+Building on my electrical and electronic engineering background, this research established the foundation for my continuing interests in biomedical AI, medical image analysis, model generalisation, explainability and predictive reliability.
 
 ## Research Objectives
 
-- Develop medical image preprocessing and feature extraction pipelines.
-- Compare classical machine learning algorithms with convolutional neural networks.
-- Investigate pretrained deep learning architectures for mammographic feature extraction.
-- Combine complementary machine learning models through stacked ensemble learning.
-- Evaluate predictive performance using established classification metrics.
-- Investigate model generalisation, experimental reliability and methodological limitations.
+- Develop preprocessing and feature extraction pipelines for mammographic images.
+- Investigate classical machine learning and deep learning approaches to image classification.
+- Compare predictive performance across multiple algorithms and experimental configurations.
+- Apply pretrained convolutional neural networks to medical image feature extraction.
+- Develop and optimise stacked ensemble architectures.
+- Explore model interpretation, generalisation and reliability.
 
 ## Research Datasets
 
@@ -33,9 +39,7 @@ This portfolio documents the historical implementation, experimental findings an
 | MIAS | PGM | Mammographic abnormality classification and comparative model evaluation |
 | INbreast | DICOM | BI-RADS classification, incremental sample-size experiments and combined-dataset ensemble development |
 
-DDSM and CBIS-DDSM were also considered during the initial dataset selection process.
-
-The original mammographic images and dataset annotations are not distributed through this repository.
+Additional mammographic datasets, including DDSM and CBIS-DDSM, were considered during the initial research scoping and dataset selection process.
 
 ## Research Workflow
 
@@ -43,65 +47,62 @@ The original mammographic images and dataset annotations are not distributed thr
 flowchart TD
     A["Mammographic Imaging Research"] --> B["MIAS Pilot Study"]
     A --> C["INbreast Pilot Study"]
-    B --> D["Image Preprocessing"]
+    B --> D["Image Preprocessing & Feature Extraction"]
     C --> D
     D --> E["Classical ML & CNN Comparison"]
-    E --> F["VGG16 Feature Extraction"]
+    E --> F["VGG16 Transfer Learning"]
     F --> G["Stacked Ensemble Development"]
     G --> H["Hyperparameter Optimisation"]
     H --> I["Experimental Evaluation"]
-    I --> J["Retrospective Methodological Review"]
-    J --> K["Independent Model Reliability Extension"]
+    I --> J["Continuing Model Reliability Research"]
     style A fill:#153B5B,color:#FFFFFF
     style G fill:#153B5B,color:#FFFFFF
-    style K fill:#176B55,color:#FFFFFF
+    style J fill:#176B55,color:#FFFFFF
 ```
 
 ## Research Methodology
 
 ### 1. MIAS Pilot Study
 
-The initial investigation evaluated classical machine learning and deep learning approaches to seven-category mammographic abnormality classification.
+The initial investigation explored seven-category mammographic abnormality classification using classical machine learning and convolutional neural networks.
 
-The implementation loaded 330 image-label entries and explored:
+The implementation loaded 330 image-label entries and incorporated:
 
-- Grayscale conversion and image resizing to 64 × 64 pixels.
+- Mammographic image loading and grayscale conversion.
+- Image resizing to 64 × 64 pixels.
 - Pixel-based feature representation using 4,096 features.
 - Feature standardisation and categorical label encoding.
-- Stratified sampling and model comparison.
-- Custom convolutional neural networks.
-- Data augmentation and class imbalance handling.
+- Stratified sampling and comparative model evaluation.
+- Custom CNN architecture development.
+- Data augmentation and class imbalance experiments.
 - Confusion matrices, ROC analysis and precision-recall curves.
 - SHAP-based feature attribution.
 
 ### 2. INbreast Pilot Study
 
-The INbreast investigation extended the experimental framework to full-field digital mammography.
+The INbreast investigation extended the experimental framework to full-field digital mammography and BI-RADS classification.
 
-The implementation explored:
+The implementation incorporated:
 
 - DICOM image loading and processing.
-- BI-RADS classification.
 - Image normalisation and resizing to 224 × 224 pixels.
 - Incremental experiments using samples of 100, 200, 300 and 400 entries.
+- Classical machine learning and deep learning comparisons.
 - Training-set SMOTE experiments.
-- Comparative classical machine learning and CNN evaluation.
 - Classification reports and confusion matrix analysis.
 
 ### 3. VGG16 Transfer Learning
 
-ImageNet-pretrained VGG16 was used as a convolutional feature extractor for the combined-dataset experiments.
+ImageNet-pretrained VGG16 was employed as a convolutional feature extractor, exploring the integration of deep visual representations with classical machine learning algorithms.
 
-| Component | Configuration |
+| Architecture Component | Configuration |
 |---|---|
+| Pretrained network | VGG16 |
+| Initial weights | ImageNet |
 | Input dimensions | 224 × 224 × 3 |
-| Pretrained architecture | VGG16 |
-| Pretrained weights | ImageNet |
 | Classification head | Excluded |
 | Feature representation | Flattened convolutional output |
-| Extracted features | 25,088 per image |
-
-This hybrid approach explored the integration of deep visual representations with conventional machine learning algorithms.
+| Feature dimensionality | 25,088 per image |
 
 ### 4. Stacked Ensemble Architecture
 
@@ -109,7 +110,7 @@ This hybrid approach explored the integration of deep visual representations wit
 flowchart TD
     A["Mammograms: PGM / DICOM"] --> B["Image Preprocessing"]
     B --> C["224 × 224 × 3 Input"]
-    C --> D["VGG16 Feature Extractor"]
+    C --> D["VGG16 Feature Extraction"]
     D --> E["25,088-Dimensional Feature Vector"]
     E --> F1["Random Forest"]
     E --> F2["XGBoost"]
@@ -117,35 +118,35 @@ flowchart TD
     F1 --> G["Logistic Regression Meta-Learner"]
     F2 --> G
     F3 --> G
-    G --> H["Dataset-Origin Classification"]
-    H --> I["Experimental Performance Evaluation"]
+    G --> H["Experimental Classification"]
+    H --> I["Model Evaluation"]
     style D fill:#153B5B,color:#FFFFFF
     style G fill:#176B55,color:#FFFFFF
 ```
 
-The final historical stacked ensemble combined Random Forest, XGBoost and Support Vector Machine base learners through a Logistic Regression meta-classifier.
+The final historical ensemble combined Random Forest, XGBoost and Support Vector Machine base learners through a Logistic Regression meta-classifier.
 
-Hyperparameter optimisation was performed using GridSearchCV with five-fold stratified cross-validation.
+Model optimisation incorporated GridSearchCV and five-fold stratified cross-validation.
 
-## Machine Learning Models
+The combined-dataset experiment investigated dataset-origin classification as an exploratory implementation of the proposed ensemble architecture.
 
-| Category | Algorithms |
+## Machine Learning and Deep Learning Models
+
+| Model Category | Implemented Algorithms |
 |---|---|
 | Linear Models | Logistic Regression |
 | Distance-Based Learning | K-Nearest Neighbours |
 | Probabilistic Learning | Gaussian Naive Bayes |
 | Kernel-Based Learning | Support Vector Machine |
-| Tree-Based Learning | Decision Tree |
+| Decision Trees | Decision Tree |
 | Ensemble Learning | Random Forest, XGBoost |
 | Deep Learning | Custom Convolutional Neural Networks |
-| Transfer Learning | VGG16 Feature Extraction |
-| Combined Ensemble | Stacking with Logistic Regression Meta-Classifier |
+| Transfer Learning | VGG16 |
+| Stacked Ensemble | Random Forest, XGBoost, SVM and Logistic Regression |
 
 ## Experimental Results
 
 ### MIAS Pilot Study
-
-Recorded results from the five-model comparison:
 
 | Model | Accuracy | Weighted F1-Score |
 |---|---:|---:|
@@ -155,11 +156,9 @@ Recorded results from the five-model comparison:
 | SVM | 60.61% | 46.88% |
 | KNN | 56.06% | 50.33% |
 
-Random Forest achieved the highest recorded accuracy and weighted F1-score in this experimental iteration.
+Random Forest demonstrated the strongest recorded accuracy and weighted F1-score in this experimental iteration.
 
 ### Initial INbreast Pilot Study
-
-Recorded results from the initial 100-entry experiment:
 
 | Model | Accuracy |
 |---|---:|
@@ -172,7 +171,7 @@ Recorded results from the initial 100-entry experiment:
 | Logistic Regression | 33.33% |
 | Gaussian Naive Bayes | 23.33% |
 
-### Stacked Ensemble Experiments
+### Exploratory Stacked Ensemble Results
 
 | Experimental Stage | Recorded Accuracy |
 |---|---:|
@@ -181,53 +180,35 @@ Recorded results from the initial 100-entry experiment:
 | Initial GridSearchCV best CV score | 88.33% |
 | Optimised hold-out evaluation (n = 12) | 100.00% |
 
-The final historical ensemble experiment used 20 original images and their augmented versions, generating 60 feature vectors.
+The exploratory ensemble experiments demonstrated the implementation of a hybrid architecture integrating pretrained deep visual features, conventional machine learning classifiers and a stacked meta-learner.
 
-The recorded accuracy, precision, recall and F1-score reached 1.00 on the final 12-observation evaluation subset.
+These historical results relate to dataset-origin classification on small experimental samples, including augmented observations, rather than independently validated pathology-based cancer detection. They are drawn from the original implementation notebooks and academic research report and have not been independently reproduced.
 
-**Interpretation:** The combined-dataset implementation used dataset-origin labels rather than confirmed pathology labels. These results describe preliminary dataset-origin classification experiments and do not establish breast cancer diagnostic accuracy.
+## Model Evaluation and Explainability
 
-All reported figures are extracted from saved historical notebook outputs and the original academic report. They have not been independently reproduced.
+The research incorporated the following evaluation and interpretation techniques:
 
-## Evaluation Framework
+- Accuracy, precision, recall and weighted F1-score.
+- Confusion matrix analysis.
+- Receiver Operating Characteristic curves.
+- Area Under the ROC Curve.
+- Precision-recall analysis.
+- Cross-validation and hyperparameter optimisation.
+- SHAP-based feature attribution.
 
-| Evaluation Method | Purpose |
-|---|---|
-| Accuracy | Overall classification performance |
-| Precision | Proportion of positive predictions that are correct |
-| Recall / Sensitivity | Proportion of positive examples correctly identified |
-| F1-Score | Harmonic mean of precision and recall |
-| Confusion Matrix | Examination of classification errors |
-| ROC-AUC | Discrimination across classification thresholds |
-| Precision-Recall Analysis | Evaluation of performance across precision-recall trade-offs |
-| SHAP | Investigation of model feature contributions |
+These methods provided a foundation for investigating predictive performance, classification behaviour and model interpretability.
 
-## Retrospective Methodological Review
+## Continuing Research: Beyond Classification Accuracy
 
-A subsequent inspection of the original implementation identified several methodological limitations that inform the next phase of research.
+My continuing research builds on the original MSc implementation, with particular emphasis on improving experimental rigour and predictive reliability in biomedical AI.
 
-| Identified Limitation | Proposed Improvement |
-|---|---|
-| Dataset-origin labels rather than pathology ground truth | Harmonised clinical classification labels |
-| Oversampling before data splitting in some MIAS experiments | Resampling exclusively within training partitions |
-| Feature standardisation before splitting in some experiments | Training-only preprocessing pipelines |
-| Augmentation before partitioning in the final ensemble experiment | Augmentation restricted to training images |
-| Absence of explicit patient-level grouping | Patient-level and group-aware cross-validation |
-| Small evaluation subsets | Larger, independently defined evaluation cohorts |
-| Potential cross-dataset confounding | Independent external validation with consistent outcomes |
-| Limited probability reliability assessment | Probability calibration and uncertainty quantification |
+Priority areas include consistent pathology labels, patient-level validation, training-only augmentation and preprocessing, independent evaluation and probability reliability assessment.
 
-These findings highlight the distinction between experimental predictive performance and the reliability required for biomedical AI applications.
-
-## Independent Research Extension
-
-### Beyond Accuracy: Reliable and Explainable Biomedical AI
-
-Building on the original MSc investigation, my continuing research will examine how machine learning models behave when evaluated under more rigorous validation conditions.
+### Proposed Research Architecture
 
 ```mermaid
 flowchart TD
-    A["Authorised Mammographic Data"] --> B["Pathology Label Harmonisation"]
+    A["Authorised Medical Imaging Data"] --> B["Pathology Label Harmonisation"]
     B --> C["Patient-Level Data Partitioning"]
     C --> D["Training-Only Preprocessing"]
     D --> E["Classical & Deep Feature Extraction"]
@@ -237,27 +218,28 @@ flowchart TD
     H --> I["Probability Calibration"]
     I --> J["Independent External Evaluation"]
     J --> K["Uncertainty & Explainability"]
-    K --> L["Error Analysis & Research Conclusions"]
+    K --> L["Model Reliability & Error Analysis"]
     style C fill:#153B5B,color:#FFFFFF
     style I fill:#176B55,color:#FFFFFF
-    style J fill:#176B55,color:#FFFFFF
+    style L fill:#176B55,color:#FFFFFF
 ```
 
-### Research Focus
+### Research Directions
 
-- Classical image feature engineering, including texture and intensity descriptors.
+- Classical medical image feature engineering.
+- Texture and intensity-based feature extraction.
 - Patient-level and group-aware cross-validation.
-- Leakage-aware preprocessing and model development.
-- Comparative classical machine learning experiments.
-- Voting and stacked ensemble optimisation.
+- Data leakage prevention and experimental reproducibility.
+- Hyperparameter optimisation.
+- Voting and stacked ensemble modelling.
 - Cross-dataset generalisation.
 - Probability calibration and reliability diagrams.
 - Brier score analysis.
 - Predictive uncertainty estimation.
-- Explainable AI and systematic failure-mode analysis.
+- Explainable artificial intelligence.
 - Selective prediction and uncertainty-aware decision support.
 
-The independent research extension is planned and is distinguished from the completed historical MSc implementation.
+The planned extension addresses opportunities identified during retrospective review of the original implementation, including the timing of preprocessing, oversampling and augmentation relative to data partitioning.
 
 ## Planned Repository Structure
 
@@ -292,60 +274,60 @@ breast-cancer-early-detection-ml/
 └── .gitignore
 ```
 
-## Reproducibility & Implementation Status
+## Research and Implementation Status
 
-| Research Component | Status |
+| Component | Status |
 |---|---|
 | Original MSc research | Completed |
-| MIAS implementation notebook | Recovered and reviewed |
-| INbreast implementation notebook | Recovered and reviewed |
-| VGG16 and stacked ensemble notebook | Recovered and reviewed |
-| Original academic research report | Recovered and reviewed |
+| MIAS pilot implementation | Completed |
+| INbreast pilot implementation | Completed |
+| VGG16 feature extraction | Completed |
+| Stacked ensemble development | Completed |
 | Historical experimental results | Documented |
-| Detailed public methodology | In preparation |
-| Public implementation notebooks | Pending permissions and sanitisation |
-| Reproducible software modules | Planned |
-| Independent model reliability experiments | Planned |
-
-Execution instructions and verified software dependencies will be provided when the reviewed implementation is made available.
+| Public implementation notebooks | Pending permissions and review |
+| Independent model reliability extension | Planned |
+| Reproducible software modules and tests | Planned |
 
 ## Technical Stack
 
-| Domain | Tools & Technologies |
+| Domain | Technologies |
 |---|---|
 | Programming | Python |
-| Data Processing | NumPy, Pandas |
+| Data Analysis | NumPy, Pandas |
 | Classical Machine Learning | Scikit-learn, XGBoost |
 | Class Imbalance | Imbalanced-learn, SMOTE |
-| Deep Learning | TensorFlow, Keras, CNNs, VGG16 |
+| Deep Learning | TensorFlow, Keras, CNNs |
+| Transfer Learning | VGG16 |
 | Medical Image Processing | OpenCV, Pillow, Pydicom, Scikit-image |
 | Explainable AI | SHAP |
-| Statistical Evaluation | Classification Metrics, ROC-AUC, Cross-Validation |
+| Statistical Evaluation | Cross-Validation, ROC-AUC, Classification Metrics |
 | Visualisation | Matplotlib, Seaborn |
 | Development | Jupyter Notebook, GitHub |
 
 ## Academic Research Provenance
 
-The historical experimental documentation is based on:
+This project is based on the original Research and Development investigation undertaken at Edge Hill University as part of the MSc Data Science and Artificial Intelligence programme.
 
-- Original MIAS Research and Development implementation notebook.
-- Original INbreast Research and Development implementation notebook.
-- Original ensemble method implementation notebook.
-- Final Research and Development academic project report, Edge Hill University.
+The supporting research materials comprise:
 
-The public documentation distinguishes recorded experimental findings from results that require further independent verification.
+- Original MIAS implementation notebook.
+- Original INbreast implementation notebook.
+- Ensemble method implementation notebook.
+- Final academic research project report.
 
-## Research Ethics & Data Governance
+The portfolio distinguishes completed academic work from proposed independent research extensions.
 
-Restricted mammographic datasets, identifiable patient information, confidential clinical records and proprietary commercial materials are excluded from this repository.
+## Data Availability and Research Ethics
 
-Original research materials will only be publicly released after appropriate review of dataset licences, institutional requirements, intellectual property permissions and data-sharing conditions.
+This public repository does not distribute restricted mammographic datasets, identifiable patient information or confidential clinical records.
 
-Independent public demonstrations may use appropriately licensed or synthetic data where suitable.
+Implementation materials and supplementary figures will be shared subject to applicable dataset licences, institutional requirements and intellectual property permissions.
 
-**Research disclaimer:** This work is intended for academic and technical investigation. It is not a clinically validated diagnostic system and must not be used as a substitute for professional medical judgement.
+Independent public experiments will use appropriately authorised, licensed or synthetic data.
 
-## Author
+This project is intended for academic and technical research and does not constitute a clinically validated diagnostic system.
+
+## Author and Researcher
 
 ### Okey Vitus Agujiobi, MSc, BEng, MBCS, MNSE
 
@@ -359,11 +341,11 @@ Independent public demonstrations may use appropriately licensed or synthetic da
 - [Microsoft Certified: Azure AI Fundamentals (AI-900)](https://www.credly.com/badges/26f486cc-95ce-4ec7-ae1f-e027ae5a0a72/linked_in_profile)
 - [BCS Level 5 Accredited Programme: Microsoft AI Fundamentals — Digital Badge](https://www.bcs.org/validate-your-digital-badge/?credential=80c234fc-17be-4d55-9eff-1edcc9fd6128)
 
-## Research & Professional Collaboration
+## Research and Professional Collaboration
 
-I welcome opportunities to collaborate with researchers, engineers, academic institutions and industry professionals working in biomedical AI, medical imaging, model reliability, explainable AI and intelligent engineering systems.
+I welcome interdisciplinary research collaborations and professional opportunities in biomedical AI, medical imaging, machine learning engineering, model reliability, explainable AI and intelligent engineering systems.
 
-My wider research interests include uncertainty-aware machine learning, trustworthy clinical AI, interdisciplinary engineering research and reliable AI-assisted decision support.
+My broader research interests focus on developing reliable, interpretable and reproducible AI solutions for complex healthcare and industrial environments.
 
 ## Connect With Me
 
