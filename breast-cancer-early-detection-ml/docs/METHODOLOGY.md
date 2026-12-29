@@ -1,3 +1,4 @@
+
 # Research Methodology
 
 ## Early Detection of Breast Cancer Using Machine Learning
@@ -9,7 +10,7 @@ MSc Data Science and Artificial Intelligence (Distinction)
 
 ---
 
-[Project Overview](../README.md) | **Methodology** | Results (Planned) | Limitations (Planned) | Data Availability (Planned)
+[Project Overview](../README.md) | **Methodology** | [Results](RESULTS.md) | [Research Considerations](LIMITATIONS.md) | [Data Availability](DATA_AVAILABILITY.md)
 
 ---
 
@@ -42,9 +43,10 @@ flowchart TD
     H --> I["Hyperparameter Optimisation"]
     I --> J["Experimental Evaluation"]
     J --> K["Continuing Model Reliability Research"]
-    style A fill:#153B5B,color:#FFFFFF
-    style H fill:#153B5B,color:#FFFFFF
-    style K fill:#176B55,color:#FFFFFF
+
+    style A fill:#153B5B,color:#FFFFFF,stroke:#153B5B
+    style H fill:#153B5B,color:#FFFFFF,stroke:#153B5B
+    style K fill:#176B55,color:#FFFFFF,stroke:#176B55
 ```
 
 ## 3. Dataset Selection and Preparation
@@ -67,6 +69,8 @@ Dataset selection considered:
 - Dataset access and research governance requirements.
 
 Other mammographic datasets, including DDSM and CBIS-DDSM, were considered during the initial research scoping process.
+
+Further information concerning dataset provenance and access conditions is available in the [Data Availability](DATA_AVAILABILITY.md) document.
 
 ## 4. MIAS Pilot Study
 
@@ -93,7 +97,7 @@ The experimental classification target was derived from mammographic abnormality
 | ASYM | Asymmetry |
 | CALC | Calcification |
 | CIRC | Circumscribed masses |
-| MISC | Miscellaneous masses |
+| MISC | Miscellaneous abnormalities |
 | NORM | Normal |
 | SPIC | Spiculated masses |
 
@@ -110,9 +114,10 @@ flowchart LR
     D --> E2["Normalisation: CNN Input"]
     E1 --> F1["Classical ML Models"]
     E2 --> F2["CNN Model"]
-    style A fill:#153B5B,color:#FFFFFF
-    style F1 fill:#176B55,color:#FFFFFF
-    style F2 fill:#176B55,color:#FFFFFF
+
+    style A fill:#153B5B,color:#FFFFFF,stroke:#153B5B
+    style F1 fill:#176B55,color:#FFFFFF,stroke:#176B55
+    style F2 fill:#176B55,color:#FFFFFF,stroke:#176B55
 ```
 
 The preprocessing workflow incorporated:
@@ -170,8 +175,9 @@ flowchart TD
     H --> I["Dense: 128 Units, ReLU"]
     I --> J["Dropout"]
     J --> K["Softmax: Seven Categories"]
-    style A fill:#153B5B,color:#FFFFFF
-    style K fill:#176B55,color:#FFFFFF
+
+    style A fill:#153B5B,color:#FFFFFF,stroke:#153B5B
+    style K fill:#176B55,color:#FFFFFF,stroke:#176B55
 ```
 
 #### CNN Experimental Configuration
@@ -239,8 +245,9 @@ flowchart LR
     E --> F2["CNN"]
     F1 --> G["BI-RADS Classification"]
     F2 --> G
-    style A fill:#153B5B,color:#FFFFFF
-    style G fill:#176B55,color:#FFFFFF
+
+    style A fill:#153B5B,color:#FFFFFF,stroke:#153B5B
+    style G fill:#176B55,color:#FFFFFF,stroke:#176B55
 ```
 
 ### 5.3 Incremental Experimental Design
@@ -293,8 +300,9 @@ flowchart TD
     F --> G["Feature Map: 7 × 7 × 512"]
     G --> H["Flattened Representation"]
     H --> I["25,088-Dimensional Feature Vector"]
-    style F fill:#153B5B,color:#FFFFFF
-    style I fill:#176B55,color:#FFFFFF
+
+    style F fill:#153B5B,color:#FFFFFF,stroke:#153B5B
+    style I fill:#176B55,color:#FFFFFF,stroke:#176B55
 ```
 
 ### 6.2 Feature Extraction Configuration
@@ -334,8 +342,10 @@ flowchart TD
     C --> D["Logistic Regression Meta-Learner"]
     D --> E["Dataset-Origin Classification"]
     E --> F["Experimental Evaluation"]
-    style A fill:#153B5B,color:#FFFFFF
-    style D fill:#176B55,color:#FFFFFF
+
+    style A fill:#153B5B,color:#FFFFFF,stroke:#153B5B
+    style D fill:#176B55,color:#FFFFFF,stroke:#176B55
+    style F fill:#176B55,color:#FFFFFF,stroke:#176B55
 ```
 
 The original combined-dataset experiment assigned target labels according to image source, distinguishing MIAS from INbreast.
@@ -397,7 +407,7 @@ These configurations are extracted from the saved historical ensemble implementa
 | Accuracy | Overall classification performance |
 | Precision | Proportion of positive predictions that are correct |
 | Recall | Proportion of positive observations correctly identified |
-| F1-Score | Balance between precision and recall |
+| F1-Score | Harmonic mean of precision and recall |
 | Confusion Matrix | Examination of classification behaviour and errors |
 | ROC-AUC | Discriminative performance across classification thresholds |
 | Precision-Recall Analysis | Assessment of precision-recall trade-offs |
@@ -406,7 +416,7 @@ These configurations are extracted from the saved historical ensemble implementa
 
 Multiclass ROC and precision-recall analyses were explored using class-specific evaluations.
 
-The numerical findings are documented separately from the implementation methodology.
+The numerical findings are documented separately in the [Experimental Results](RESULTS.md) document.
 
 ## 10. Explainable Artificial Intelligence
 
@@ -436,7 +446,11 @@ Retrospective examination identified important areas for methodological developm
 - Larger and independently defined evaluation cohorts.
 - Cross-dataset model generalisation.
 
-These considerations inform the design of the proposed independent research extension.
+Selected historical experiments applied preprocessing, augmentation or resampling before data partitioning. Patient-level grouping was not consistently enforced across the original experimental configurations.
+
+The proposed methodological extensions will address these considerations through more comprehensive validation and reliability assessment.
+
+Further discussion is provided in [Research Scope, Methodological Considerations & Future Directions](LIMITATIONS.md).
 
 ## 12. Independent Research Extension
 
@@ -456,9 +470,11 @@ flowchart TD
     H --> I["Independent External Evaluation"]
     I --> J["Uncertainty & Explainability"]
     J --> K["Statistical Evaluation & Error Analysis"]
-    style C fill:#153B5B,color:#FFFFFF
-    style H fill:#176B55,color:#FFFFFF
-    style K fill:#176B55,color:#FFFFFF
+
+    style A fill:#153B5B,color:#FFFFFF,stroke:#153B5B
+    style C fill:#153B5B,color:#FFFFFF,stroke:#153B5B
+    style H fill:#176B55,color:#FFFFFF,stroke:#176B55
+    style K fill:#176B55,color:#FFFFFF,stroke:#176B55
 ```
 
 The proposed extension will investigate:
@@ -512,6 +528,8 @@ The public repository excludes:
 
 Public implementation materials will be released subject to applicable licences, institutional requirements and intellectual property permissions.
 
+Further information is available in [Data Availability, Research Ethics & Reproducibility](DATA_AVAILABILITY.md).
+
 This project is intended for academic and technical research. It is not a clinically validated diagnostic system.
 
 ## 15. Research Provenance
@@ -531,12 +549,13 @@ The documentation distinguishes historical research implementation from subseque
 
 **Okey Vitus Agujiobi, MSc, BEng, MBCS, MNSE**
 
-ML/RL Research Engineer [Contract] | Electrical & Electronic Engineer | Biomedical AI & Medical Imaging
+**Machine Learning & Reinforcement Learning Research Engineer | Electrical & Electronic Engineer | Biomedical AI & Medical Imaging**
 
 - [GitHub Profile](https://github.com/Okeyagujiobi)
+- [Biomedical AI Research Portfolio](https://github.com/Okeyagujiobi/biomedical-ai-portfolio)
 - [Personal Website](https://okeyagujiobi.github.io/)
 - [LinkedIn Professional Profile](https://www.linkedin.com/in/okey-vitus-agujiobi-msc-beng-mbcs-mnse-a02160b2/)
 
 ---
 
-[Project Overview](../README.md) | **Methodology** | Results (Planned) | Limitations (Planned) | Data Availability (Planned)
+[Project Overview](../README.md) | **Methodology** | [Results](RESULTS.md) | [Research Considerations](LIMITATIONS.md) | [Data Availability](DATA_AVAILABILITY.md)
