@@ -1,71 +1,29 @@
-
 # Synthetic Research Data
 
-### Biomedical AI & Machine Learning Reliability
-
+**Biomedical AI & Machine Learning Reliability**  
 **Author:** Okey Vitus Agujiobi, MSc, BEng, MBCS, MNSE
 
----
+The public repository includes an independently implemented [synthetic data generator](../../src/synthetic_data.py), not a clinical dataset. The default public experiments generate their inputs in memory; no CSV is required.
 
-## Overview
+## Reproduce the modular calibration dataset
 
-This directory is reserved for independently generated synthetic datasets supporting reproducible machine learning and model reliability experiments.
+From the breast cancer project directory, after installing the dependencies:
 
-The synthetic data will enable methodological investigations without requiring access to restricted mammographic images or confidential clinical records.
+```bash
+python -m src.synthetic_data --groups 160 --samples-per-group 3 --features 12 --positive-fraction 0.35 --measurement-noise 0.35 --seed 42 --output data/synthetic/simulated_grouped_features.csv
+```
 
-## Intended Research Applications
+The command creates 480 observations in 160 simulated groups with 12 abstract numerical features. The independently generated target is constant within each simulated group. The [calibration notebook](../../notebooks/06_probability_calibration.ipynb) generates the same configuration directly in memory; the separate notebook 04–05 reference protocol uses its own simulation.
 
-- Patient-grouped cross-validation.
-- Data leakage prevention.
-- Binary classification.
-- Class imbalance investigation.
-- Out-of-fold probability estimation.
-- Sigmoid and isotonic calibration.
-- Brier score evaluation.
-- Expected Calibration Error (ECE).
-- Reliability diagrams.
-- Predictive uncertainty and selective prediction.
+## Data schema and use
 
-## Data Generation Principles
+- `sample_id`: unique simulated observation identifier.
+- `group_id`: simulated grouping identifier.
+- `feature_01` through `feature_12`: numerical features (the feature count is configurable).
+- `target`: simulated binary outcome.
 
-Synthetic datasets will be generated using documented statistical procedures, configurable parameters and reproducible random seeds.
+The generator supports configurable sample counts, class fraction, measurement variability and random seeds. Identifiers and targets are excluded from model inputs by `prepare_model_inputs`. The grouped experiments evaluate data separation, nested prediction coverage, probability reliability and calibration. The automated tests verify deterministic generation.
 
-The data generation framework will distinguish simulated patient groups from individual observations, allowing systematic investigation of group-aware experimental validation.
+No original patient records, mammograms, restricted clinical annotations or confidential commercial data are used. The features are abstract statistical variables, not clinical measurements; simulated class fractions are not estimates of clinical prevalence. Results do not establish breast cancer diagnostic performance. Only independently generated and reviewed synthetic CSVs should ever be published here.
 
-Potential dataset characteristics include:
-
-- Multiple observations per simulated patient.
-- Configurable class imbalance.
-- Correlated numerical features.
-- Within-patient feature variation.
-- Between-patient feature variation.
-- Simulated binary classification outcomes.
-
-## Research Ethics
-
-All synthetic records will be generated independently.
-
-They will not contain identifiable patient information, original mammographic images, restricted clinical records or confidential commercial research materials.
-
-Synthetic variables are intended to represent statistical modelling characteristics and should not be interpreted as actual clinical measurements.
-
-## Scientific Interpretation
-
-Synthetic experiments are intended to evaluate machine learning methodology, validation integrity and probability reliability.
-
-Performance obtained using synthetic data does not establish breast cancer diagnostic accuracy or clinical effectiveness.
-
-## Reproducibility
-
-The planned synthetic data generation module will support:
-
-- Configurable dataset size.
-- Reproducible random seeds.
-- Patient-group identifiers.
-- Controlled class distributions.
-- Documented feature generation.
-- Repeated experimental evaluation.
-
----
-
-[Data Directory](../README.md) | [Project Overview](../../README.md) | [Data Availability](../../docs/DATA_AVAILABILITY.md)
+[Data directory](../README.md) | [Project overview](../../README.md) | [Data availability](../../docs/DATA_AVAILABILITY.md)

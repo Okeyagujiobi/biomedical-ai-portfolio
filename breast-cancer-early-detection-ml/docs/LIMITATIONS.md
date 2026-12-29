@@ -86,7 +86,7 @@ The original investigation employed multiple experimental configurations to exam
 
 These exploratory experiments informed model selection and provided direction for subsequent implementation stages.
 
-Further research will extend the evaluation framework through patient-aware partitioning, independent validation and stricter separation of model development and performance assessment.
+The public extension implements group-aware partitioning and held-out evaluation on simulated data; its MIAS workflow can fall back to original-image grouping, which is not verified patient grouping. Authorised patient-level and external clinical validation remain future work.
 
 Particular attention will be given to the placement of augmentation, oversampling and preprocessing operations within training partitions to minimise potential information leakage.
 
@@ -139,9 +139,9 @@ This distinction is particularly relevant to biomedical AI, where predictive con
 
 ### 6.1 Probability Calibration
 
-Planned independent investigations will compare uncalibrated model probabilities with post-hoc calibration approaches, including sigmoid and isotonic calibration.
+Notebook 06 compares baseline probabilities with sigmoid and isotonic calibration using disjoint simulated fitting, calibration and evaluation groups. The default benchmark has been executed and reproduced; its findings are reported in [Results](RESULTS.md). It does not establish calibration in a clinical population.
 
-Evaluation will incorporate:
+The implemented evaluation incorporates:
 
 - Brier scores.
 - Calibration curves and reliability diagrams.
@@ -233,8 +233,8 @@ flowchart TD
 | Mammographic Image Classification | Classical ML and CNN architectures | Completed MSc research |
 | Deep Feature Extraction | VGG16 transfer learning | Completed MSc research |
 | Stacked Ensemble Modelling | RF, XGBoost, SVM and Logistic Regression | Completed MSc research |
-| Model Reliability | Probability calibration and predictive confidence | Continuing research |
-| Patient-Level Validation | Group-aware experimental evaluation | Planned independent research |
+| Model Reliability | Probability calibration and predictive confidence | Synthetic benchmark implemented and executed |
+| Patient-Level Validation | Group-aware experimental evaluation | Synthetic grouping implemented/tested; verified clinical groups and external validation remain future work |
 | Uncertainty Quantification | Predictive confidence and selective prediction | Continuing research interest |
 | Explainable Biomedical AI | Model transparency and visual attribution | Future research |
 | Vision Transformers | Advanced medical image representations | Future research |
@@ -245,7 +245,7 @@ flowchart TD
 
 The continuing development of this portfolio prioritises transparent experimental documentation and responsible handling of biomedical research materials.
 
-Public implementations will incorporate:
+The public implementation incorporates:
 
 - Documented model architectures and experimental configurations.
 - Reproducible preprocessing and feature extraction workflows.
@@ -261,6 +261,14 @@ Original medical imaging datasets remain subject to their respective access, lic
 Public demonstrations will use authorised research materials, appropriately licensed datasets or synthetic data where suitable.
 
 Confidential clinical information, restricted datasets and proprietary commercial research materials are excluded from this portfolio.
+
+### Interpretation of verified software and synthetic experiments
+
+- The 20 passing automated tests cover specified scenarios, not exhaustive code coverage or clinical safety. All six default notebook code paths ran in a separate Python 3.12 audit; the pinned Python 3.11 CI workflow did not execute the full notebooks.
+- The authorised MIAS/INbreast/CNN/VGG16 paths and optional XGBoost notebook variants were not exercised in the audit. The artificial VGG16 activation fixtures verify shape and archive handling, not learned features or inference.
+- Synthetic groups share generated targets and have correlated observations. Performance depends on the chosen simulation and seed. Equal observation weighting and pooled out-of-fold metrics do not establish patient-level clinical performance.
+- The two synthetic reference protocols differ; absolute scores across them are not comparable. Group-bootstrap intervals omit full retraining variability, and calibration metrics depend on binning, sample size and evaluation design.
+- Direct dependency pins were verified under Linux/Python 3.11.18. Exact transitive locking and validation across operating systems remain limitations.
 
 ## 11. Translational Research Perspective
 

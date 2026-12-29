@@ -12,6 +12,7 @@ MSc Data Science and Artificial Intelligence (Distinction)
 [![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
 [![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)](https://jupyter.org/)
 ![Research](https://img.shields.io/badge/Research-Biomedical_AI-176B55)
+[![Biomedical AI - Automated Tests](https://github.com/Okeyagujiobi/biomedical-ai-portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/Okeyagujiobi/biomedical-ai-portfolio/actions/workflows/tests.yml)
 
 ---
 
@@ -22,6 +23,14 @@ This project presents my MSc research into the application of classical machine 
 The investigation progressed from comparative pilot studies using the MIAS and INbreast datasets to VGG16-based feature extraction, hyperparameter optimisation and stacked ensemble development.
 
 Building on my electrical and electronic engineering background, this research established the foundation for my continuing interests in biomedical AI, medical image analysis, model generalisation, explainability and predictive reliability.
+
+## Start Here
+
+[Notebook guide](notebooks/README.md) | [Methodology](docs/METHODOLOGY.md) | [Results](docs/RESULTS.md) | [Limitations](docs/LIMITATIONS.md) | [Data availability](docs/DATA_AVAILABILITY.md)
+
+The historical MSc findings and the public research engineering extension are reported separately. The latter uses artificial fixtures and independent synthetic data by default; no new clinical performance is claimed.
+
+**Verification as of 29 December 2026:** GitHub Actions workflow #8 passed 20 tests and 3 subtests with no reported test warnings or broken requirements on Linux/Python 3.11.18. A separate audit executed the default code cells of all six notebooks and reran the 20 tests under Python 3.12.16, NumPy 2.3.5, pandas 2.2.3, scikit-learn 1.8.0, SciPy 1.17.0 and Matplotlib 3.10.8. Optional authorised-data, CNN, actual VGG16 and XGBoost notebook paths were not executed in that audit.
 
 ## Research Objectives
 
@@ -40,6 +49,30 @@ Building on my electrical and electronic engineering background, this research e
 | INbreast | DICOM | BI-RADS classification, incremental sample-size experiments and combined-dataset ensemble development |
 
 Additional mammographic datasets, including DDSM and CBIS-DDSM, were considered during the initial research scoping and dataset selection process.
+
+## Public Demonstration Results
+
+### Nested grouped synthetic evaluation
+
+Notebook 04 and notebook 05 use the same synthetic reference protocol (480 observations, 160 simulated groups, 12 numerical features, seed 42). Four outer and three inner grouped folds are used.
+
+| Model | Accuracy | Macro F1 | Brier score | ROC-AUC |
+|---|---:|---:|---:|---:|
+| Random Forest | 0.8271 | 0.8052 | 0.1391 | 0.8680 |
+| RF/SVM stack | 0.8417 | 0.8269 | 0.1200 | 0.8930 |
+| SVM (hard labels) | 0.8333 | 0.8222 | — | — |
+
+### Separate probability calibration benchmark
+
+Notebook 06 uses the modular synthetic generator and a different evaluation design (four outer grouped folds, separate inner calibration groups). Brier scores below are not directly comparable to the different benchmark in notebook 05.
+
+| Model | Baseline | Sigmoid | Isotonic |
+|---|---:|---:|---:|
+| Logistic Regression | 0.1454 | 0.1439 | 0.1481 |
+| Random Forest | 0.1623 | 0.1653 | 0.1713 |
+| RF/SVM stack | 0.1498 | 0.1498 | 0.1575 |
+
+Lower is better. Sigmoid calibration modestly improved Logistic Regression in this simulation, but not Random Forest; isotonic calibration increased Brier error across these models. These are exploratory synthetic findings, not evidence of clinical effectiveness or universal calibration benefit. Full metrics and caveats are in [Results](docs/RESULTS.md).
 
 ## Research Workflow
 
@@ -204,7 +237,7 @@ My continuing research builds on the original MSc implementation, with particula
 
 Priority areas include consistent pathology labels, patient-level validation, training-only augmentation and preprocessing, independent evaluation and probability reliability assessment.
 
-### Proposed Research Architecture
+### Long-term clinical research architecture (proposed)
 
 ```mermaid
 flowchart TD
@@ -239,54 +272,76 @@ flowchart TD
 - Explainable artificial intelligence.
 - Selective prediction and uncertainty-aware decision support.
 
-The planned extension addresses opportunities identified during retrospective review of the original implementation, including the timing of preprocessing, oversampling and augmentation relative to data partitioning.
+The public extension implements group-aware validation, nested stacking, calibration and synthetic evaluation. Retrospective limitations of the original experiments motivate further authorised-data evaluation, harmonised clinical targets, augmentation and resampling within training partitions, and external validation.
 
-## Planned Repository Structure
+## Repository Structure
 
 ```text
-breast-cancer-early-detection-ml/
-│
+biomedical-ai-portfolio/
+├── .github/workflows/tests.yml
+├── .gitignore
 ├── README.md
-│
-├── docs/
-│   ├── METHODOLOGY.md
-│   ├── RESULTS.md
-│   ├── DATA_AVAILABILITY.md
-│   └── LIMITATIONS.md
-│
-├── notebooks/
-│   ├── 01_mias_pilot_study.ipynb
-│   ├── 02_inbreast_pilot_study.ipynb
-│   ├── 03_vgg16_feature_extraction.ipynb
-│   ├── 04_stacked_ensemble.ipynb
-│   └── 05_model_reliability_extension.ipynb
-│
-├── src/
-│   ├── preprocessing.py
-│   ├── feature_extraction.py
-│   ├── models.py
-│   ├── evaluation.py
-│   └── calibration.py
-│
-├── figures/
-├── tests/
-├── requirements.txt
-└── .gitignore
+└── breast-cancer-early-detection-ml/
+    ├── README.md
+    ├── requirements.txt
+    ├── data/
+    │   ├── README.md
+    │   └── synthetic/README.md
+    ├── docs/
+    │   ├── DATA_AVAILABILITY.md
+    │   ├── LIMITATIONS.md
+    │   ├── METHODOLOGY.md
+    │   └── RESULTS.md
+    ├── notebooks/
+    │   ├── README.md
+    │   ├── 01_mias_classification.ipynb
+    │   ├── 02_inbreast_classification.ipynb
+    │   ├── 03_vgg16_feature_extraction.ipynb
+    │   ├── 04_stacked_ensemble.ipynb
+    │   ├── 05_model_evaluation.ipynb
+    │   └── 06_probability_calibration.ipynb
+    ├── src/
+    │   ├── __init__.py
+    │   ├── calibration.py
+    │   ├── ensemble.py
+    │   ├── evaluation.py
+    │   ├── feature_extraction.py
+    │   ├── models.py
+    │   ├── preprocessing.py
+    │   └── synthetic_data.py
+    └── tests/
+        ├── test_calibration.py
+        └── test_leakage_prevention.py
 ```
+
+## Reproduce the public demonstrations
+
+From a local clone of the repository:
+
+```bash
+cd breast-cancer-early-detection-ml
+python -m venv .venv
+# Activate the environment (Linux/macOS)
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip check
+python -m pytest tests/ -v --tb=short
+jupyter lab
+```
+
+On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`. Python 3.11 is the CI reference; the direct dependencies are pinned, not the entire transitive environment. Use the repository's [notebook guide](notebooks/README.md) and keep all restricted-data and optional training switches disabled for public reproduction. Notebooks 01–03 run smoke tests by default; notebooks 04–06 run synthetic benchmarks. Raw and processed medical data are not provided.
 
 ## Research and Implementation Status
 
 | Component | Status |
 |---|---|
-| Original MSc research | Completed |
-| MIAS pilot implementation | Completed |
-| INbreast pilot implementation | Completed |
-| VGG16 feature extraction | Completed |
-| Stacked ensemble development | Completed |
-| Historical experimental results | Documented |
-| Public implementation notebooks | Pending permissions and review |
-| Independent model reliability extension | Planned |
-| Reproducible software modules and tests | Planned |
+| Original MSc research and historical results | Completed and documented; not independently reproduced |
+| Public reconstructed notebooks | Six published; default code paths independently executed |
+| Synthetic group-aware ensemble and evaluation | Implemented and demonstrated |
+| Probability calibration | Implemented and demonstrated |
+| Modular Python source code and 20 automated tests | CI verified |
+| Authorised imaging re-evaluation and full VGG16/XGBoost notebook paths | Require separate validation |
+| Pathology harmonisation and external clinical validation | Future research |
 
 ## Technical Stack
 
@@ -315,7 +370,7 @@ The supporting research materials comprise:
 - Ensemble method implementation notebook.
 - Final academic research project report.
 
-The portfolio distinguishes completed academic work from proposed independent research extensions.
+The portfolio distinguishes completed historical academic work, implemented public synthetic research extensions and future clinical validation.
 
 ## Data Availability and Research Ethics
 
@@ -323,7 +378,7 @@ This public repository does not distribute restricted mammographic datasets, ide
 
 Implementation materials and supplementary figures will be shared subject to applicable dataset licences, institutional requirements and intellectual property permissions.
 
-Independent public experiments will use appropriately authorised, licensed or synthetic data.
+Default public experiments use independently generated synthetic data and artificial fixtures. Authorised medical data are required for the optional imaging experiments.
 
 This project is intended for academic and technical research and does not constitute a clinically validated diagnostic system.
 

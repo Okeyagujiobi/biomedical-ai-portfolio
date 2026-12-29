@@ -78,15 +78,15 @@ Access to these datasets remains subject to the applicable provider requirements
 | Historical experimental findings | Available |
 | Model architecture documentation | Available |
 | Original implementation notebooks | Pending permissions and sanitisation review |
-| Independent implementation code | Planned public release |
-| Authorised or synthetic demonstration data | Planned where appropriate |
+| Independent implementation code | Available in src/ and six public notebooks |
+| Authorised or synthetic demonstration data | Synthetic data generated on demand; restricted imaging data not distributed |
 | Confidential commercial materials | Excluded |
 
 Researchers seeking access to the original medical imaging datasets should consult the relevant providers and follow their authorised access arrangements.
 
 ## 4. Public Implementation Framework
 
-Public implementation will distinguish original research materials from independently shareable technical components.
+The public implementation distinguishes original research materials from independently shareable technical components.
 
 ```mermaid
 flowchart TD
@@ -111,7 +111,7 @@ flowchart TD
     style J fill:#176B55,color:#FFFFFF,stroke:#176B55
 ```
 
-Public implementation components may include:
+The public implementation includes reusable utilities, model configurations, evaluation modules and notebooks. The broader research scope includes:
 
 - Medical image preprocessing utilities.
 - Classical machine learning configurations.
@@ -123,7 +123,7 @@ Public implementation components may include:
 - Probability calibration utilities.
 - Research visualisations and technical documentation.
 
-Each component will be reviewed before publication.
+All future additions require permissions and disclosure review before publication.
 
 ## 5. Research Ethics and Data Governance
 
@@ -158,7 +158,7 @@ The objective is to support transparent and reproducible machine learning resear
 
 ## 7. Authorised and Synthetic Research Demonstrations
 
-Future independent experiments may incorporate appropriately licensed or synthetic datasets to investigate:
+The public extension currently uses independently simulated data and artificial image/annotation fixtures for methodological evaluation. Its implemented checks include group-aware evaluation, probability calibration and reproducible generation. Future authorised or synthetic experiments may further investigate:
 
 - Patient-level cross-validation.
 - Data leakage prevention.
@@ -171,9 +171,9 @@ Future independent experiments may incorporate appropriately licensed or synthet
 - Model generalisation.
 - Selective prediction.
 
-Synthetic data demonstrations will be explicitly identified and distinguished from experiments involving original mammographic images.
+Synthetic demonstrations are explicitly labelled and distinguished from historical and optional authorised mammographic experiments. The synthetic generator is available at [src/synthetic_data.py](../src/synthetic_data.py); see [synthetic data guide](../data/synthetic/README.md) and [notebook guide](../notebooks/README.md).
 
-Their purpose will be to demonstrate computational methodology, experimental reliability and evaluation behaviour rather than establish clinical diagnostic effectiveness.
+Their purpose is to demonstrate computational methodology, experimental reliability and evaluation behaviour rather than establish clinical diagnostic effectiveness.
 
 ## 8. Repository Data Protection
 

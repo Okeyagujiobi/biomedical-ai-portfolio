@@ -25,7 +25,7 @@ The experimental results are organised into four principal stages:
 3. INbreast incremental model evaluation.
 4. VGG16-based stacked ensemble experiments.
 
-Results are extracted from the original saved implementation outputs and academic research report.
+Sections 2–10 document historical saved implementation outputs and reported academic research results. Section 11 reports separately reproduced synthetic benchmarks; neither is presented as independently validated clinical performance.
 
 The underlying model development procedures, architectural configurations and experimental design are documented in the accompanying [Research Methodology](METHODOLOGY.md).
 
@@ -287,35 +287,62 @@ The historical implementation established practical experience in:
 
 The experimental variations also motivate further investigation into validation design, dataset characteristics, predictive uncertainty and model reliability.
 
-## 11. Continuing Research Evaluation Framework
+## 11. Public Synthetic Research Extension
 
-The next research phase will extend the original evaluation framework through:
+### 11.1 Nested group-aware model evaluation (notebooks 04–05)
 
-| Evaluation Area | Proposed Approach |
-|---|---|
-| Classification Performance | Accuracy, balanced accuracy, macro F1 and ROC-AUC |
-| Clinical Classification Behaviour | Sensitivity, specificity and precision-recall analysis |
-| Generalisation | Patient-level and external dataset evaluation |
-| Probability Reliability | Calibration curves and Brier scores |
-| Statistical Uncertainty | Patient-level confidence intervals |
-| Explainability | SHAP and explanation consistency |
-| Selective Prediction | Risk-coverage analysis |
-| Reproducibility | Documented configurations and independent experimental replication |
+The reference simulation contains 480 observations from 160 simulated groups, 12 abstract numerical features, and a seed of 42. The default stack contains Random Forest and SVM with Logistic Regression as meta-classifier. Four outer folds and three inner grouped folds generate held-out predictions.
 
-These evaluations will form part of the planned independent research extension.
+| Model | Accuracy | Balanced accuracy | Macro F1 | Weighted F1 | ROC-AUC | Average precision |
+|---|---:|---:|---:|---:|---:|---:|
+| Random Forest | 0.8271 | 0.7983 | 0.8052 | 0.8248 | 0.8680 | 0.7586 |
+| RF/SVM stack | 0.8417 | 0.8288 | 0.8269 | 0.8421 | 0.8930 | 0.8225 |
+| SVM (hard labels) | 0.8333 | 0.8333 | 0.8222 | 0.8356 | — | — |
 
-The broader rationale for this research progression is documented in [Research Scope, Methodological Considerations & Future Directions](LIMITATIONS.md).
+| Model | Brier score | Log loss | Confidence ECE | Group-bootstrap accuracy interval |
+|---|---:|---:|---:|---|
+| Random Forest | 0.1391 | 0.4435 | 0.0740 | 0.7771–0.8708 |
+| RF/SVM stack | 0.1200 | 0.3919 | 0.0266 | 0.7938–0.8833 |
+| SVM (hard labels) | — | — | — | 0.7854–0.8771 |
+
+The stack improved pooled accuracy by 1.46 percentage points over Random Forest in this simulation; it did not exceed SVM on balanced accuracy. Bootstrap intervals use 1,000 resamples of complete groups for fixed out-of-fold predictions. They do not include all training variability or establish external generalisation. The confidence ECE here compares confidence with correctness, not positive-class probability with observed outcome.
+
+### 11.2 Three-way grouped probability calibration (notebook 06)
+
+This separate benchmark uses the modular generator: 480 observations from 160 groups (312 negative, 168 positive), 12 features, seed 42. Each outer split separates model fitting, calibration and held-out evaluation groups. Sigmoid and isotonic mappings are evaluated on the same held-out observations as the baseline.
+
+| Model | Calibration | Brier score | Positive-class ECE | Log loss | ROC-AUC |
+|---|---|---:|---:|---:|---:|
+| Logistic Regression | Baseline | 0.1454 | 0.0673 | 0.4646 | 0.8454 |
+| Logistic Regression | Sigmoid | 0.1439 | 0.0494 | 0.4495 | 0.8506 |
+| Logistic Regression | Isotonic | 0.1481 | 0.0772 | 1.2033 | 0.8421 |
+| Random Forest | Baseline | 0.1623 | 0.0411 | 0.4954 | 0.8080 |
+| Random Forest | Sigmoid | 0.1653 | 0.0683 | 0.4998 | 0.8080 |
+| Random Forest | Isotonic | 0.1713 | 0.0633 | 0.8565 | 0.8018 |
+| RF/SVM stack | Baseline | 0.1498 | 0.0500 | 0.4726 | 0.8332 |
+| RF/SVM stack | Sigmoid | 0.1498 | 0.0591 | 0.4645 | 0.8383 |
+| RF/SVM stack | Isotonic | 0.1575 | 0.0547 | 1.0253 | 0.8237 |
+
+Lower Brier, ECE and log loss and higher ROC-AUC are preferable. Sigmoid modestly reduced Logistic Regression Brier error (about 0.0016 using unrounded values) and log loss, but increased Random Forest Brier error. The stack's Brier change with sigmoid rounded to zero. Isotonic increased Brier error and log loss in all three comparisons; limited calibration samples and extreme probabilities deserve scrutiny. Calibration is not guaranteed to improve reliability, and no single result establishes a universally preferred method. Differences in pooled ROC-AUC may reflect cross-fold score transformations; they are not evidence that a monotonic mapping improves within-fold ranking.
+
+The two synthetic protocols use different generated samples and modelling/partition definitions; their absolute scores should not be directly compared. These results were reproduced to displayed precision when executing the default code cells in a separate Python 3.12.16 audit. No restricted clinical data were accessed.
+
+### 11.3 Software verification
+
+GitHub Actions workflow #8 (29 December 2026): Python 3.11.18 on Linux, 20 tests and 3 subtests passed, no reported test warnings, no broken package requirements. In a separate local audit, the six notebooks' default code cells completed and all 20 unittest tests passed. The CI workflow verifies the configured unit tests, not every optional imaging experiment. See [notebook guide](../notebooks/README.md).
+
+Further work includes pathology-based external evaluation, larger calibration cohorts, repeated grouped resampling and selective prediction. See [limitations](LIMITATIONS.md).
 
 ## 12. Research Provenance and Interpretation
 
-The results presented are based on:
+The historical results in sections 2–10 are based on:
 
 - Original MIAS implementation notebook.
 - Original INbreast implementation notebook.
 - Original ensemble method implementation notebook.
 - Final academic Research and Development project report.
 
-The numerical findings are transcribed from historical saved outputs rather than newly executed experiments.
+The historical numerical findings in sections 2–10 are transcribed from saved outputs rather than newly executed medical-image experiments. Section 11 is explicitly separate and reports independently rerun synthetic demonstrations.
 
 Intermediate debugging experiments using randomly generated feature arrays are excluded from the mammographic experiment summaries.
 

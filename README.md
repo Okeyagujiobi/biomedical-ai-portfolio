@@ -1,5 +1,7 @@
 # Biomedical AI Research Portfolio
 
+[![Biomedical AI - Automated Tests](https://github.com/Okeyagujiobi/biomedical-ai-portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/Okeyagujiobi/biomedical-ai-portfolio/actions/workflows/tests.yml)
+
 ### Okey Vitus Agujiobi, MSc, BEng, MBCS, MNSE
 
 **Machine Learning & Reinforcement Learning Research Engineer [Contract] | Electrical & Electronic Engineer | Biomedical AI & Medical Imaging**
@@ -16,11 +18,11 @@ Informed by my engineering background, over a decade of multidisciplinary engine
 
 ## 🎓 Featured Academic Research
 
-### Early Detection of Breast Cancer Using Machine Learning
+### [Early Detection of Breast Cancer Using Machine Learning](breast-cancer-early-detection-ml/README.md)
 
 **MSc Dissertation — Edge Hill University, United Kingdom**
 
-This research investigated classical machine learning, deep learning and ensemble modelling for breast cancer detection using mammographic images from the MIAS, INbreast and Mini-DDSM datasets.
+My MSc research investigated classical machine learning, deep learning and ensemble modelling for mammographic image classification in the context of breast cancer detection. The documented experiments used MIAS and INbreast; their distinct abnormality, BI-RADS and dataset-origin targets must not be interpreted as independently validated malignancy diagnosis.
 
 - **Modelling Pipeline:** Medical image preprocessing, feature extraction, convolutional neural networks (CNNs), VGG16 transfer learning, classical machine learning algorithms (Random Forest, XGBoost, Support Vector Machine and Logistic Regression) and stacked ensemble models.
 
@@ -30,13 +32,24 @@ This research investigated classical machine learning, deep learning and ensembl
 
 This research forms the foundation of my continuing interest in biomedical AI, medical image analysis and machine learning model reliability.
 
+### Published research engineering extension
+
+The public project contains six research notebooks, reusable Python modules, independent synthetic data generation and a group-aware evaluation framework.
+
+- **[Group-aware stacked ensemble](breast-cancer-early-detection-ml/notebooks/04_stacked_ensemble.ipynb)** — nested out-of-fold development and held-out evaluation.
+- **[Model evaluation](breast-cancer-early-detection-ml/notebooks/05_model_evaluation.ipynb)** — discrimination, probability error and group-bootstrap uncertainty estimates.
+- **[Probability calibration](breast-cancer-early-detection-ml/notebooks/06_probability_calibration.ipynb)** — separate fitting, calibration and evaluation groups; comparison of sigmoid and isotonic methods.
+- **[Automated tests](breast-cancer-early-detection-ml/tests/)** — 20 tests and 3 subtests passed without reported test warnings in the pinned Python 3.11 Linux CI environment (workflow #8; 29 December 2026). The dependency check reported no broken requirements.
+
+The synthetic benchmarks use 480 observations from 160 simulated groups. They investigate methodology, not clinical diagnostic accuracy. See the [research results](breast-cancer-early-detection-ml/docs/RESULTS.md) and [limitations](breast-cancer-early-detection-ml/docs/LIMITATIONS.md) for interpretation.
+
 ## 📁 Research Project Roadmap
 
 | Project | Research Focus | Status |
 |---|---|---|
-| Early Detection of Breast Cancer Using Machine Learning | Mammographic image classification and ensemble modelling | MSc research completed; documentation in preparation |
-| Model Reliability & Probability Calibration | Calibration curves, Brier score and predictive confidence | Planned portfolio demonstration |
-| Patient-Level Cross-Validation | Group-aware validation and data leakage prevention | Planned portfolio demonstration |
+| Early Detection of Breast Cancer Using Machine Learning | Mammographic image classification and ensemble modelling | MSc research completed; public documentation and implementation extension published |
+| Model Reliability & Probability Calibration | Calibration curves, Brier score and predictive confidence | Synthetic benchmark and calibration notebook published |
+| Patient-Level Cross-Validation | Group-aware validation and data leakage prevention | Group-aware validation implemented and tested on synthetic data |
 | Explainable AI for Medical Imaging | Model transparency and interpretation | Future research |
 | AI-Supported Skill Acquisition | Applied AI and educational performance analysis | Conference research; public documentation pending |
 | Vision Transformers for Medical Imaging | Transformer-based image analysis | Future research |
@@ -60,7 +73,7 @@ This research forms the foundation of my continuing interest in biomedical AI, m
 | Machine Learning | Scikit-learn, Random Forest, XGBoost, Support Vector Machines, Logistic Regression, Ensemble Modelling |
 | Deep Learning & Computer Vision | TensorFlow/Keras, CNNs, VGG16 Transfer Learning, Medical Image Preprocessing, Feature Extraction |
 | Model Evaluation & Reliability | Group-Aware Cross-Validation, Probability Calibration, Calibration Curves, Brier Score, ROC-AUC |
-| Development & Visualisation | Jupyter Notebook, Google Colab, Matplotlib, Seaborn, GitHub |
+| Development & Visualisation | Jupyter Notebook, Google Colab, Matplotlib, Seaborn, GitHub, GitHub Actions, pytest |
 | Engineering & Leadership | Electrical and Electronic Systems, Multidisciplinary Project Management, Technical Coordination |
 
 ## 🏥 Healthcare Context & Responsible AI
@@ -80,7 +93,7 @@ Practical exposure to UK healthcare environments has shaped my interest in devel
 
 - This public repository does not distribute restricted medical imaging datasets, identifiable patient information or confidential clinical records.
 - Access to original research datasets remains subject to the applicable dataset licences, institutional requirements and data-sharing conditions.
-- Public research demonstrations will use authorised materials, appropriately licensed datasets or synthetic data where suitable.
+- Public demonstrations use artificial fixtures or independently generated synthetic data by default; authorised medical-data experiments remain local.
 - Confidential commercial research, proprietary materials and client-owned deliverables are excluded from this portfolio.
 
 ## 📜 Academic & Professional Credentials

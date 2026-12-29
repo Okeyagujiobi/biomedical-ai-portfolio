@@ -1,5 +1,5 @@
 
-# Research Methodology.
+# Research Methodology
 
 ## Early Detection of Breast Cancer Using Machine Learning
 
@@ -448,7 +448,7 @@ Retrospective examination identified important areas for methodological developm
 
 Selected historical experiments applied preprocessing, augmentation or resampling before data partitioning. Patient-level grouping was not consistently enforced across the original experimental configurations.
 
-The proposed methodological extensions will address these considerations through more comprehensive validation and reliability assessment.
+The public implementation addresses selected methodological considerations using explicit group-aware splitting, training-only scaling and held-out prediction checks. Authorised pathology-based and external validation remain future work.
 
 Further discussion is provided in [Research Scope, Methodological Considerations & Future Directions](LIMITATIONS.md).
 
@@ -456,7 +456,7 @@ Further discussion is provided in [Research Scope, Methodological Considerations
 
 ### Leakage-Aware and Reliability-Focused Biomedical AI
 
-The proposed research framework will extend the original implementation towards more rigorous experimental assessment.
+The public research extension implements selected components of the framework below using synthetic data and artificial fixtures. The diagram represents the broader future authorised clinical research programme, not a fully executed clinical pipeline.
 
 ```mermaid
 flowchart TD
@@ -477,7 +477,7 @@ flowchart TD
     style K fill:#176B55,color:#FFFFFF,stroke:#176B55
 ```
 
-The proposed extension will investigate:
+The broader research programme includes:
 
 - Intensity-based and statistical image descriptors.
 - Grey-Level Co-occurrence Matrix (GLCM) texture features.
@@ -494,11 +494,18 @@ The proposed extension will investigate:
 - Independent cross-dataset evaluation.
 - Explainable AI and systematic error analysis.
 
-These activities represent proposed research developments rather than completed historical experiments.
+## Implemented public evaluation protocols
+
+- **Notebooks 01–03:** artificial fixtures exercise annotation parsing, grouping, image conditioning, feature dimensions and archive integrity. Actual authorised image experiments and VGG16 inference are not part of the default execution.
+- **Notebooks 04–05:** identical standalone synthetic reference protocol, 160 groups × 3 observations, 12 features, seed 42. Four outer group folds provide held-out evaluation, and three inner group folds generate meta-features. Random Forest supplies probabilities; SVM supplies decision scores and hard predictions. Logistic Regression learns from inner out-of-fold features. The optional XGBoost base learner is disabled by default. Notebook 05 adds grouped bootstrap percentiles for fixed out-of-fold accuracy predictions, which do not capture full training variability.
+- **Notebook 06:** separate modular synthetic generator with 160 groups × 3 observations, 12 features, positive fraction 0.35 and seed 42. Four outer grouped folds hold out evaluation groups. Within the outer development fold, a class-feasible inner grouped partition is reserved for calibration; the remaining groups train the estimator. Sigmoid calibration fits Logistic Regression to clipped log-odds of baseline probabilities, and isotonic regression fits a monotonic probability mapping. All three methods are evaluated on the same held-out observations. The stack itself uses three inner group folds. ECE uses ten equal-width positive-probability bins; notebook 05 instead assesses confidence versus correctness, so its ECE is not the same metric.
+- **Automated tests:** verify group separation, training-only scaling, nested prediction coverage, probability validity, ECE boundary cases, reliability plotting and deterministic synthetic generation.
+
+The actual imaging experiments, independent clinical validation, selective prediction and additional explainability experiments remain distinct future work. See [notebook guide](../notebooks/README.md) and [results](RESULTS.md).
 
 ## 13. Reproducibility and Software Engineering
 
-The public implementation will progressively incorporate:
+The public implementation incorporates the following software engineering practices, with optional real-data paths subject to separate verification:
 
 - Configurable dataset paths.
 - Clearly documented dependencies.
@@ -512,7 +519,7 @@ The public implementation will progressively incorporate:
 - Automated leakage-prevention tests.
 - Version-controlled research documentation.
 
-The historical methodology is documented from the recovered implementation notebooks. Independent execution verification remains part of the continuing research programme.
+The historical methodology is documented from the recovered implementation notebooks and has not been independently reproduced. The pinned Linux CI environment passed 20 tests and 3 subtests; a separate Python 3.12.16 audit executed the six default notebook code paths and reran the 20 tests. See the [notebook guide](../notebooks/README.md) for the scope.
 
 ## 14. Research Ethics and Data Governance
 

@@ -14,7 +14,7 @@
 
 ## 1. Purpose
 
-This directory defines the proposed local data organisation for the implementation of mammographic image classification, feature extraction, ensemble modelling and machine learning reliability experiments.
+This directory defines the local data organisation for the implementation of mammographic image classification, feature extraction, ensemble modelling and machine learning reliability experiments.
 
 Original medical imaging datasets are not redistributed through this repository.
 
@@ -57,7 +57,7 @@ data/
 
 The raw and processed directories are intended for local use and are excluded from Git tracking.
 
-Directory names will be configurable within subsequent implementations to accommodate differences in authorised dataset distribution formats.
+The notebooks expose configurable local paths to accommodate differences in authorised dataset distribution formats.
 
 ## 4. MIAS Data Organisation
 
@@ -145,7 +145,7 @@ This proposed workflow extends the historical implementation through explicit ou
 
 ## 8. Synthetic Data Demonstrations
 
-Independently generated synthetic datasets may be used to demonstrate:
+Independently generated synthetic data are used by the public notebooks and tests to demonstrate:
 
 - Group-aware cross-validation.
 - Training and testing separation.
@@ -157,13 +157,13 @@ Independently generated synthetic datasets may be used to demonstrate:
 - Expected Calibration Error.
 - Predictive uncertainty and selective prediction.
 
-Public synthetic datasets will be clearly documented and will not contain original patient records or restricted medical images.
+Public synthetic demonstrations are documented and do not contain original patient records or restricted medical images. See the [synthetic data guide](synthetic/README.md). Selective prediction remains a future research direction.
 
 Synthetic demonstrations are intended for methodological evaluation rather than clinical diagnostic validation.
 
 ## 9. Data Protection
 
-The repository-level [.gitignore](../../.gitignore) excludes designated raw and processed data directories, medical imaging formats, annotation spreadsheets, archived datasets and other potentially restricted research materials.
+The repository-level [.gitignore](../../.gitignore) excludes designated raw and processed data directories, medical imaging formats, materials within the excluded raw and processed directories, archived datasets and other potentially restricted research materials.
 
 Before publishing implementation notebooks or experimental outputs, materials will be reviewed for:
 
@@ -178,7 +178,7 @@ Git exclusions complement but do not replace appropriate data access controls an
 
 ## 10. Reproducibility
 
-The project will progressively incorporate:
+The project incorporates the following features, with optional clinical-data execution subject to separate validation:
 
 - Configurable dataset paths.
 - Dataset integrity checks.
