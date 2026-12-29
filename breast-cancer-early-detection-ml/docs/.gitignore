@@ -1,0 +1,142 @@
+# ============================================================
+# Biomedical AI Research Portfolio
+# Research Data Protection and Repository Management
+# Author: Okey Vitus Agujiobi
+# ============================================================
+
+# Medical imaging formats
+*.dcm
+*.dicom
+*.pgm
+*.nii
+*.nii.gz
+*.mha
+*.mhd
+*.nrrd
+
+# Restricted research datasets
+data/raw/
+data/restricted/
+data/private/
+data/processed/
+datasets/
+MIAS/
+INbreast/
+Mini-DDSM/
+CBIS-DDSM/
+
+# Dataset annotation spreadsheets and metadata
+data/**/*.csv
+data/**/*.xlsx
+data/**/*.xls
+data/**/*.tsv
+
+# Permit reviewed synthetic demonstration tables
+!data/synthetic/
+!data/synthetic/**/*.csv
+
+# Dataset archives and compressed files
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+*.gz
+*.bz2
+*.xz
+
+# Clinical records and confidential information
+patient_records/
+patient_metadata/
+clinical_records/
+confidential/
+private/
+restricted/
+
+# Saved machine learning and deep learning models
+*.h5
+*.hdf5
+*.keras
+*.pkl
+*.pickle
+*.joblib
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+
+# Model weights and checkpoints
+checkpoints/
+saved_models/
+weights/
+
+# Intermediate feature arrays
+*.npy
+*.npz
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+.jupyter/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Testing and development caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.cache/
+cache/
+
+# Experimental outputs and training logs
+runs/
+logs/
+lightning_logs/
+wandb/
+tensorboard/
+
+# Credentials and environment variables
+.env
+.env.*
+!.env.example
+credentials.json
+secrets.json
+secrets/
+*.pem
+*.key
+
+# IDE configuration files
+.vscode/
+.idea/
+
+# Windows operating system files
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# macOS operating system files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Linux and editor temporary files
+*~
+.directory
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
