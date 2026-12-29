@@ -69,36 +69,28 @@ class RecordingClassifier(LogisticRegression):
     ):
 
         type(self).events.append(
-
             (
                 "fit",
-
                 set(X[:, -1])
             )
         )
 
         return super().fit(
-
             X[:, :-1],
-
             y,
-
             sample_weight=sample_weight
         )
 
     def predict_proba(self, X):
 
         type(self).events.append(
-
             (
                 "predict",
-
                 set(X[:, -1])
             )
         )
 
         return super().predict_proba(
-
             X[:, :-1]
         )
 
@@ -122,13 +114,9 @@ class CalibrationTests(unittest.TestCase):
         """
 
         frame = generate_synthetic_data(
-
             n_groups=80,
-
             samples_per_group=2,
-
             n_features=6,
-
             random_state=42
         )
 
@@ -137,25 +125,16 @@ class CalibrationTests(unittest.TestCase):
         )
 
         cls.result = evaluate_grouped_calibration(
-
             RandomForestClassifier(
-
                 n_estimators=12,
-
                 random_state=42
             ),
-
             cls.X,
-
             cls.y,
-
             cls.groups,
-
             n_splits=4,
-
             calibration_splits=3
         )
-
 
     # ========================================================
     # TEST 1: PERFECT CALIBRATION
@@ -168,19 +147,14 @@ class CalibrationTests(unittest.TestCase):
         """
 
         result = expected_calibration_error(
-
             [0, 1],
-
             [0, 1]
         )
 
         self.assertAlmostEqual(
-
             result,
-
             0.0
         )
-
 
     # ========================================================
     # TEST 2: MAXIMUM CALIBRATION ERROR
@@ -193,19 +167,14 @@ class CalibrationTests(unittest.TestCase):
         """
 
         result = expected_calibration_error(
-
             [0, 1],
-
             [1, 0]
         )
 
         self.assertAlmostEqual(
-
             result,
-
             1.0
         )
-
 
     # ========================================================
     # TEST 3: PROBABILITY BIN BOUNDARY
@@ -218,19 +187,14 @@ class CalibrationTests(unittest.TestCase):
         """
 
         result = expected_calibration_error(
-
             [0, 1],
-
             [1, 1]
         )
 
         self.assertAlmostEqual(
-
             result,
-
             0.5
         )
-
 
     # ========================================================
     # TEST 4: INVALID PROBABILITY REJECTION
@@ -243,11 +207,8 @@ class CalibrationTests(unittest.TestCase):
         """
 
         invalid_values = (
-
             [-0.1, 1],
-
             [0, 1.1],
-
             [np.nan, 0.5]
         )
 
@@ -258,12 +219,9 @@ class CalibrationTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
 
                     expected_calibration_error(
-
                         [0, 1],
-
                         p
                     )
-
 
     # ========================================================
     # TEST 5: INVALID CALIBRATION BIN CONFIGURATION
@@ -278,14 +236,10 @@ class CalibrationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
 
             expected_calibration_error(
-
                 [0, 1],
-
                 [0.2, 0.8],
-
                 n_bins=0
             )
-
 
     # ========================================================
     # TEST 6: THREE-WAY GROUP SEPARATION
@@ -303,43 +257,30 @@ class CalibrationTests(unittest.TestCase):
         RecordingClassifier.events.clear()
 
         _, group_codes = np.unique(
-
             self.groups,
-
             return_inverse=True
         )
 
         audit_X = np.column_stack((
-
             self.X,
-
             group_codes
         ))
 
         result = evaluate_grouped_calibration(
-
             RecordingClassifier(
-
                 max_iter=1000
             ),
-
             audit_X,
-
             self.y,
-
             self.groups,
-
             n_splits=4,
-
             calibration_splits=3
         )
 
         events = RecordingClassifier.events
 
         self.assertEqual(
-
             len(events),
-
             12
         )
 
@@ -354,13 +295,11 @@ class CalibrationTests(unittest.TestCase):
             ]
 
             self.assertEqual(
-
                 [
                     fitting[0],
                     calibration[0],
                     testing[0]
                 ],
-
                 [
                     "fit",
                     "predict",
@@ -369,27 +308,21 @@ class CalibrationTests(unittest.TestCase):
             )
 
             self.assertFalse(
-
                 fitting[1] & calibration[1]
             )
 
             self.assertFalse(
-
                 fitting[1] & testing[1]
             )
 
             self.assertFalse(
-
                 calibration[1] & testing[1]
             )
 
         self.assertEqual(
-
             len(result["predictions"]),
-
             len(self.y)
         )
-
 
     # ========================================================
     # TEST 7: COMPLETE PROBABILITY PREDICTIONS
@@ -404,42 +337,32 @@ class CalibrationTests(unittest.TestCase):
         predictions = self.result["predictions"]
 
         self.assertEqual(
-
             len(predictions),
-
             len(self.y)
         )
 
         self.assertTrue(
-
             (predictions["fold"] > 0).all()
         )
 
         values = predictions[
-
             [
                 "baseline",
                 "sigmoid",
                 "isotonic"
             ]
-
         ].to_numpy()
 
         self.assertTrue(
-
             np.isfinite(values).all()
         )
 
         self.assertTrue(
-
             np.all(
-
                 (values >= 0)
-
                 & (values <= 1)
             )
         )
-
 
     # ========================================================
     # TEST 8: GROUP ASSIGNMENT CONSISTENCY
@@ -463,12 +386,9 @@ class CalibrationTests(unittest.TestCase):
             ]
 
             self.assertEqual(
-
                 len(np.unique(group_folds)),
-
                 1
             )
-
 
     # ========================================================
     # TEST 9: RELIABILITY METRIC VALIDATION
@@ -483,9 +403,7 @@ class CalibrationTests(unittest.TestCase):
         metrics = self.result["pooled_metrics"]
 
         self.assertEqual(
-
             set(metrics.index),
-
             {
                 "baseline",
                 "sigmoid",
@@ -494,21 +412,16 @@ class CalibrationTests(unittest.TestCase):
         )
 
         self.assertTrue(
-
             np.isfinite(metrics.to_numpy()).all()
         )
 
         for metric in (
-
             "brier_score",
-
             "ece",
-
             "roc_auc"
         ):
 
             self.assertTrue(
-
                 metrics[metric].between(
                     0,
                     1
@@ -516,10 +429,8 @@ class CalibrationTests(unittest.TestCase):
             )
 
         self.assertTrue(
-
             (metrics["log_loss"] >= 0).all()
         )
-
 
     # ========================================================
     # TEST 10: NON-PROBABILITY ESTIMATOR REJECTION
@@ -529,27 +440,22 @@ class CalibrationTests(unittest.TestCase):
         """
         Verify that an estimator without probability
         prediction support is rejected.
+
+        The default SVC configuration provides decision
+        scores without using the deprecated probability
+        parameter.
         """
 
         with self.assertRaises(TypeError):
 
             evaluate_grouped_calibration(
-
-                SVC(
-                    probability=False
-                ),
-
+                SVC(),
                 self.X,
-
                 self.y,
-
                 self.groups,
-
                 n_splits=4,
-
                 calibration_splits=3
             )
-
 
     # ========================================================
     # TEST 11: MULTICLASS INPUT REJECTION
@@ -568,20 +474,13 @@ class CalibrationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
 
             evaluate_grouped_calibration(
-
                 LogisticRegression(),
-
                 self.X,
-
                 labels,
-
                 self.groups,
-
                 n_splits=4,
-
                 calibration_splits=3
             )
-
 
     # ========================================================
     # TEST 12: RELIABILITY DIAGRAM GENERATION
@@ -609,16 +508,12 @@ class CalibrationTests(unittest.TestCase):
         try:
 
             self.assertEqual(
-
                 len(ax.lines),
-
                 4
             )
 
             self.assertEqual(
-
                 ax.get_xlim(),
-
                 (0.0, 1.0)
             )
 
