@@ -55,6 +55,10 @@ def build_base_estimators(random_state=42):
     Recorded historical parameters inform the initial
     configurations used in the extended implementation.
 
+    The SVM supplies decision-function scores rather than
+    internally calibrated probabilities, avoiding reliance
+    on the deprecated SVC probability parameter.
+
     Returns:
         Tuple of named, unfitted base estimators.
     """
@@ -99,13 +103,10 @@ def build_base_estimators(random_state=42):
         (
             "svm",
             make_pipeline(
-
                 StandardScaler(),
-
                 SVC(
                     C=0.1,
                     kernel="linear",
-                    probability=False,
                     decision_function_shape="ovr",
                     random_state=random_state
                 )
@@ -128,6 +129,9 @@ def _meta_features(model, X, n_classes):
 
     The outputs are converted into a consistent
     two-dimensional numerical representation.
+
+    Decision-function scores are not interpreted as
+    calibrated probability estimates.
     """
 
     expected = np.arange(n_classes)
@@ -138,24 +142,18 @@ def _meta_features(model, X, n_classes):
         )
 
     if hasattr(model, "predict_proba"):
-
         values = model.predict_proba(X)
 
     elif hasattr(model, "decision_function"):
-
         values = model.decision_function(X)
 
     else:
-
         raise TypeError(
             "Base learner must supply probabilities "
             "or decision scores."
         )
 
-    values = np.asarray(
-        values,
-        dtype=float
-    )
+    values = np.asarray(values, dtype=float)
 
     if values.ndim == 1:
         values = values[:, None]
@@ -217,7 +215,6 @@ class GroupAwareStackingClassifier(
         self.n_splits = n_splits
         self.random_state = random_state
         self.meta_C = meta_C
-
 
     # ========================================================
     # 4. ENSEMBLE TRAINING
@@ -298,13 +295,8 @@ class GroupAwareStackingClassifier(
         # ----------------------------------------------------
 
         estimators = (
-
-            build_base_estimators(
-                self.random_state
-            )
-
+            build_base_estimators(self.random_state)
             if self.base_estimators is None
-
             else self.base_estimators
         )
 
@@ -397,7 +389,6 @@ class GroupAwareStackingClassifier(
                 )
 
                 if block is None:
-
                     block = np.empty(
                         (len(y), values.shape[1])
                     )
@@ -413,15 +404,12 @@ class GroupAwareStackingClassifier(
         # ----------------------------------------------------
 
         self.meta_model_ = make_pipeline(
-
             StandardScaler(),
-
             LogisticRegression(
                 C=self.meta_C,
                 max_iter=1000,
                 random_state=self.random_state
             )
-
         ).fit(
             meta_X,
             encoded
@@ -435,7 +423,6 @@ class GroupAwareStackingClassifier(
 
             (
                 name,
-
                 clone(estimator).fit(
                     X,
                     encoded
@@ -448,7 +435,6 @@ class GroupAwareStackingClassifier(
         self.n_features_in_ = X.shape[1]
 
         return self
-
 
     # ========================================================
     # 5. META-FEATURE TRANSFORMATION
@@ -482,7 +468,6 @@ class GroupAwareStackingClassifier(
             for _, estimator in self.estimators_
         ])
 
-
     # ========================================================
     # 6. CLASSIFICATION PREDICTIONS
     # ========================================================
@@ -497,14 +482,11 @@ class GroupAwareStackingClassifier(
 
         meta_X = self._transform(X)
 
-        encoded = self.meta_model_.predict(
-            meta_X
-        )
+        encoded = self.meta_model_.predict(meta_X)
 
         return self.label_encoder_.inverse_transform(
             encoded
         )
-
 
     # ========================================================
     # 7. PROBABILITY PREDICTIONS
@@ -518,11 +500,10 @@ class GroupAwareStackingClassifier(
         These probabilities are not assumed to be calibrated.
 
         Independent probability calibration and reliability
-        assessment will be performed in subsequent experiments.
+        assessment are required to establish the quality
+        of the predicted probabilities.
         """
 
         meta_X = self._transform(X)
 
-        return self.meta_model_.predict_proba(
-            meta_X
-        )
+        return self.meta_model_.predict_proba(meta_X)
