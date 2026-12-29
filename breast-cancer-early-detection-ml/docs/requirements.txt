@@ -1,0 +1,52 @@
+# ============================================================
+# Early Detection of Breast Cancer Using Machine Learning
+# Biomedical AI & Medical Imaging Research
+#
+# Author: Okey Vitus Agujiobi, MSc, BEng, MBCS, MNSE
+# Institution: Edge Hill University, United Kingdom
+#
+# Original implementation environment: Python 3.11.5
+# Dependencies identified from original MSc notebooks.
+# Compatible package versions to be verified and pinned
+# following independent implementation testing.
+#
+# Installation:
+# python -m pip install -r requirements.txt
+# ============================================================
+
+# Scientific computing and data analysis
+numpy
+pandas
+scipy
+
+# Classical machine learning and ensemble modelling
+scikit-learn
+xgboost
+imbalanced-learn
+
+# Deep learning and transfer learning
+tensorflow
+
+# Medical imaging and computer vision
+opencv-python
+Pillow
+pydicom
+SimpleITK
+scikit-image
+
+# Explainable artificial intelligence
+shap
+
+# Data visualisation and statistical plotting
+matplotlib
+seaborn
+
+# Jupyter development environment
+notebook
+ipykernel
+
+# Experimental progress monitoring
+tqdm
+
+# Testing and reproducibility
+pytest
