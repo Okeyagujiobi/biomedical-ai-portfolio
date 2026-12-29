@@ -1,3 +1,4 @@
+
 # ============================================================
 # Early Detection of Breast Cancer Using Machine Learning
 # Biomedical AI & Medical Imaging Research
@@ -6,23 +7,26 @@
 # Institution: Edge Hill University, United Kingdom
 #
 # Original implementation environment: Python 3.11.5
-# Dependencies identified from original MSc notebooks.
-# Compatible package versions to be verified and pinned
-# following independent implementation testing.
+# Recommended Python environment for validation: Python 3.11
 #
 # Installation:
 # python -m pip install -r requirements.txt
+#
+# Exact dependency versions will be pinned following
+# independent execution and compatibility testing.
 # ============================================================
 
 # Scientific computing and data analysis
 numpy
 pandas
 scipy
+openpyxl
 
 # Classical machine learning and ensemble modelling
 scikit-learn
 xgboost
 imbalanced-learn
+joblib
 
 # Deep learning and transfer learning
 tensorflow
@@ -34,19 +38,14 @@ pydicom
 SimpleITK
 scikit-image
 
-# Explainable artificial intelligence
-shap
-
-# Data visualisation and statistical plotting
+# Statistical analysis and research visualisation
 matplotlib
 seaborn
 
-# Jupyter development environment
-notebook
+# Jupyter notebook environment
+jupyterlab
 ipykernel
 
-# Experimental progress monitoring
-tqdm
-
-# Testing and reproducibility
+# Automated testing and software quality assurance
 pytest
+pytest-cov
