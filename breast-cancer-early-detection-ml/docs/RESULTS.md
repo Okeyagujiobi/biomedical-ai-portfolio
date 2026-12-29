@@ -1,3 +1,4 @@
+
 # Experimental Results
 
 ## Early Detection of Breast Cancer Using Machine Learning
@@ -9,7 +10,7 @@ MSc Data Science and Artificial Intelligence (Distinction)
 
 ---
 
-[Project Overview](../README.md) | [Methodology](METHODOLOGY.md) | **Results** | Limitations (Planned) | Data Availability (Planned)
+[Project Overview](../README.md) | [Methodology](METHODOLOGY.md) | **Results** | [Research Considerations](LIMITATIONS.md) | [Data Availability](DATA_AVAILABILITY.md)
 
 ---
 
@@ -25,6 +26,8 @@ The experimental results are organised into four principal stages:
 4. VGG16-based stacked ensemble experiments.
 
 Results are extracted from the original saved implementation outputs and academic research report.
+
+The underlying model development procedures, architectural configurations and experimental design are documented in the accompanying [Research Methodology](METHODOLOGY.md).
 
 ## 2. MIAS Preliminary Model Comparison
 
@@ -42,7 +45,7 @@ The preliminary experiments used a stratified sample of approximately 30% of the
 
 | Model | Accuracy | Weighted F1-Score |
 |---|---:|---:|
-| XGBoost | 60.00% | 46.45% |
+| XGBoost | 60.00% | **46.45%** |
 | Random Forest | 60.00% | 45.00% |
 | Support Vector Machine | 60.00% | 45.00% |
 | Optimised CNN | 60.00% | 45.00% |
@@ -81,6 +84,8 @@ xychart-beta
 
 Random Forest recorded the highest accuracy and weighted F1-score in this extended experimental iteration.
 
+The comparative results supported further investigation of ensemble-based classifiers and their potential integration with deep convolutional feature representations.
+
 ## 4. MIAS Class Imbalance Experiments
 
 The investigation also explored random oversampling to address differences in representation across mammographic abnormality categories.
@@ -104,6 +109,8 @@ These experiments examined the behaviour of classifiers under oversampled class 
 
 Because resampling preceded data partitioning, related or duplicated observations may have appeared across training and testing subsets. The recorded figures are therefore treated as exploratory results rather than independent measures of predictive generalisation.
 
+The findings informed the continuing research interest in training-only resampling and group-aware evaluation.
+
 ## 5. INbreast Initial Model Comparison
 
 The initial INbreast experiment evaluated eight machine learning and deep learning models using a 100-entry sample and a 30-observation evaluation subset.
@@ -112,7 +119,7 @@ The initial INbreast experiment evaluated eight machine learning and deep learni
 
 | Model | Accuracy | Weighted Precision | Weighted Recall | Weighted F1-Score |
 |---|---:|---:|---:|---:|
-| Random Forest | 60.00% | 69.49% | 60.00% | 48.41% |
+| Random Forest | **60.00%** | 69.49% | 60.00% | 48.41% |
 | SVM | 53.33% | 75.11% | 53.33% | 37.10% |
 | Decision Tree | 46.67% | 53.95% | 46.67% | 44.92% |
 | KNN | 43.33% | 55.87% | 43.33% | 38.12% |
@@ -157,7 +164,7 @@ These figures represent distinct experimental iterations involving changes in sa
 |---|---:|
 | Initial 100-entry experiment | 40.00% |
 | 200-entry experiment | 41.67% |
-| 300-entry experiment | 57.78% |
+| 300-entry experiment | **57.78%** |
 | Subsequent 300-entry experiment | 46.67% |
 | Expanded 400-entry experiment | 49.17% |
 
@@ -185,6 +192,10 @@ The experimental progression demonstrated variability across model configuration
 | Base learners | Random Forest, XGBoost, SVM |
 | Meta-classifier | Logistic Regression |
 
+The hybrid architecture combined pretrained convolutional feature extraction with classical machine learning decision models.
+
+Stacked generalisation was investigated as a means of integrating the predictive behaviour of complementary base learners.
+
 ### 7.2 Exploratory Ensemble Performance
 
 | Experimental Stage | Recorded Accuracy |
@@ -206,6 +217,8 @@ The optimised historical experiment generated 60 feature representations from 20
 
 The combined-dataset experiments used image-source labels to distinguish MIAS and INbreast representations. Accordingly, the reported results describe exploratory dataset-origin classification rather than confirmed breast cancer pathology classification.
 
+The figures represent different experimental configurations and evaluation procedures rather than a controlled comparison on an identical independent test set.
+
 ## 8. Final Ensemble Classification Report
 
 | Class | Precision | Recall | F1-Score | Support |
@@ -226,6 +239,8 @@ The historical experiment demonstrates the implementation of VGG16-based feature
 
 The small evaluation subset, dataset-source labels and augmentation before data partitioning constrain interpretation of the recorded performance.
 
+The continuing research programme will extend this implementation through independently defined partitions, harmonised clinical outcome labels and patient-aware validation.
+
 ## 9. Recorded Ensemble Hyperparameters
 
 | Model | Parameter | Optimised Value |
@@ -238,6 +253,10 @@ The small evaluation subset, dataset-source labels and augmentation before data 
 | SVM | Regularisation C | 0.1 |
 | SVM | Kernel | Linear |
 | Logistic Regression | Regularisation C | 10 |
+
+These parameters provide a recorded reference configuration for the historical stacked ensemble implementation.
+
+Their suitability for independent biomedical classification tasks will be assessed through subsequent experiments.
 
 ## 10. Principal Research Findings
 
@@ -253,6 +272,18 @@ The historical implementation established practical experience in:
 - Stacked ensemble modelling.
 - Classification performance evaluation.
 - SHAP-based model interpretation.
+
+### Comparative Research Observations
+
+| Research Area | Experimental Observation |
+|---|---|
+| MIAS Classical Machine Learning | Random Forest recorded the highest accuracy and weighted F1-score in the extended five-model comparison |
+| MIAS Class Imbalance | Oversampled experiments demonstrated strong recorded classification performance within their experimental configurations |
+| INbreast Classical Machine Learning | Random Forest recorded the highest accuracy in the initial eight-model comparison |
+| INbreast CNN Development | Classification performance varied across sample sizes and experimental configurations |
+| VGG16 Feature Extraction | Deep convolutional representations were successfully integrated with conventional machine learning models |
+| Stacked Ensemble Development | The architecture combined multiple base learners through Logistic Regression meta-learning |
+| Model Interpretation | SHAP investigations provided a foundation for further exploration of feature contributions |
 
 The experimental variations also motivate further investigation into validation design, dataset characteristics, predictive uncertainty and model reliability.
 
@@ -273,6 +304,8 @@ The next research phase will extend the original evaluation framework through:
 
 These evaluations will form part of the planned independent research extension.
 
+The broader rationale for this research progression is documented in [Research Scope, Methodological Considerations & Future Directions](LIMITATIONS.md).
+
 ## 12. Research Provenance and Interpretation
 
 The results presented are based on:
@@ -286,7 +319,11 @@ The numerical findings are transcribed from historical saved outputs rather than
 
 Intermediate debugging experiments using randomly generated feature arrays are excluded from the mammographic experiment summaries.
 
+The historical experiments provide a technical foundation for continuing investigation into biomedical AI, medical imaging, ensemble learning and machine learning reliability.
+
 The documented research is intended for academic and technical investigation and does not establish clinical diagnostic effectiveness.
+
+Information concerning the availability of original research materials and future public implementations is provided in [Data Availability, Research Ethics & Reproducibility](DATA_AVAILABILITY.md).
 
 ---
 
@@ -294,10 +331,13 @@ The documented research is intended for academic and technical investigation and
 
 **Okey Vitus Agujiobi, MSc, BEng, MBCS, MNSE**
 
+**Machine Learning & Reinforcement Learning Research Engineer | Electrical & Electronic Engineer | Biomedical AI & Medical Imaging**
+
 - [GitHub Profile](https://github.com/Okeyagujiobi)
+- [Biomedical AI Research Portfolio](https://github.com/Okeyagujiobi/biomedical-ai-portfolio)
 - [Personal Website](https://okeyagujiobi.github.io/)
 - [LinkedIn Professional Profile](https://www.linkedin.com/in/okey-vitus-agujiobi-msc-beng-mbcs-mnse-a02160b2/)
 
 ---
 
-[Project Overview](../README.md) | [Methodology](METHODOLOGY.md) | **Results** | Limitations (Planned) | Data Availability (Planned)
+[Project Overview](../README.md) | [Methodology](METHODOLOGY.md) | **Results** | [Research Considerations](LIMITATIONS.md) | [Data Availability](DATA_AVAILABILITY.md)
