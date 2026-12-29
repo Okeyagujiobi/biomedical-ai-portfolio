@@ -25,6 +25,8 @@ Description:
     Intended for academic and technical research.
 """
 
+from numbers import Integral
+
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.naive_bayes import GaussianNB
@@ -59,6 +61,7 @@ def _scaled(estimator):
         - K-Nearest Neighbours
         - Logistic Regression
     """
+
     return make_pipeline(
         StandardScaler(),
         estimator
@@ -90,7 +93,8 @@ def build_classical_models(
             Seed for reproducible model configurations.
 
         include_xgboost:
-            Include XGBoost when the dependency is available.
+            Include XGBoost in the model collection.
+            Requires the xgboost package when True.
 
     Returns:
         Dictionary of unfitted model instances.
@@ -99,6 +103,13 @@ def build_classical_models(
         These configurations provide independent research
         baselines rather than exact reproductions of every
         historical experimental configuration.
+
+        The SVM supplies decision-function scores rather
+        than internally calibrated probabilities.
+
+        Probability calibration, where required, should
+        use an appropriate independent or group-aware
+        validation procedure.
     """
 
     models = {
@@ -131,7 +142,6 @@ def build_classical_models(
             SVC(
                 C=1.0,
                 kernel="rbf",
-                probability=False,
                 random_state=random_state
             )
         ),
@@ -168,7 +178,14 @@ def build_classical_models(
 
     if include_xgboost:
 
-        from xgboost import XGBClassifier
+        try:
+            from xgboost import XGBClassifier
+
+        except ImportError as exc:
+            raise ImportError(
+                "XGBoost is required when include_xgboost=True. "
+                "Install xgboost or set include_xgboost=False."
+            ) from exc
 
         models["XGBoost"] = XGBClassifier(
             n_estimators=100,
@@ -229,32 +246,58 @@ def build_cnn(
 
     Label format:
         Integer class labels from 0 to num_classes - 1.
+
+    Notes:
+        The default seven-class configuration reflects
+        the historical research architecture.
+
+        For binary classification, set num_classes=2.
+
+        Random seeds support reproducibility but do not
+        guarantee identical results across all hardware
+        and software environments.
     """
 
     from tensorflow import keras
 
-    # Validate input configuration
+    # --------------------------------------------------------
+    # VALIDATE INPUT CONFIGURATION
+    # --------------------------------------------------------
 
     if (
-        len(input_shape) != 3
+        not isinstance(input_shape, (tuple, list))
+        or len(input_shape) != 3
+        or not all(
+            isinstance(dim, Integral)
+            and not isinstance(dim, bool)
+            and dim > 0
+            for dim in input_shape
+        )
         or input_shape[-1] != 1
         or min(input_shape[:2]) < 22
     ):
         raise ValueError(
-            "Expected grayscale input with "
-            "height and width >= 22."
+            "Expected grayscale input in the form "
+            "(height, width, 1), with integer height "
+            "and width of at least 22 pixels."
         )
 
-    if num_classes < 2:
+    if (
+        not isinstance(num_classes, Integral)
+        or isinstance(num_classes, bool)
+        or num_classes < 2
+    ):
         raise ValueError(
-            "At least two classes are required."
+            "num_classes must be an integer of at least 2."
         )
 
     keras.utils.set_random_seed(
         random_state
     )
 
-    # Construct the neural network
+    # --------------------------------------------------------
+    # CONSTRUCT THE NEURAL NETWORK
+    # --------------------------------------------------------
 
     model = keras.Sequential([
 
@@ -330,7 +373,9 @@ def build_cnn(
 
     ], name="mammography_cnn")
 
-    # Compile the neural network
+    # --------------------------------------------------------
+    # COMPILE THE NEURAL NETWORK
+    # --------------------------------------------------------
 
     model.compile(
 
@@ -364,6 +409,10 @@ def build_cnn_callbacks():
     Notes:
         Validation data must be separate from the independent
         testing partition.
+
+        Where multiple observations originate from the same
+        patient or original image, training, validation and
+        testing partitions should maintain group independence.
     """
 
     from tensorflow.keras.callbacks import (
